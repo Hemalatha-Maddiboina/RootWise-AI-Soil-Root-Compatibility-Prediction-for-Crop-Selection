@@ -6,9 +6,13 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATABASE_DIR = BASE_DIR / "database"
 REPORTS_DIR = BASE_DIR / "reports"
+MEDIA_DIR = BASE_DIR / "media"
+IOT_UPLOADS_DIR = BASE_DIR / "dataset" / "iot_uploads"
 FRONTEND_DIST_DIR = BASE_DIR.parent / "frontend" / "dist"
 
 DATABASE_DIR.mkdir(parents=True, exist_ok=True)
+MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+IOT_UPLOADS_DIR.mkdir(parents=True, exist_ok=True)
 
 SECRET_KEY = "rootwise-ai-django-dev-secret-key-change-in-production"
 DEBUG = True

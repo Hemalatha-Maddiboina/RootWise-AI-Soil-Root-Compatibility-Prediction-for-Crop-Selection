@@ -12,11 +12,15 @@ import RootExplorerPage from './components/RootExplorerPage';
 import CropComparisonPage from './components/CropComparisonPage';
 import HistoryPage from './components/HistoryPage';
 import AdminOverviewPage from './components/AdminOverviewPage';
+import IoTDatasetsPage from './components/IoTDatasetsPage';
+import LiveIoTCameraPage from './components/LiveIoTCameraPage';
 
 const NAV_ITEMS = {
   farmer: [
     ['Overview', 'dashboard', '📊'],
     ['AI Crop Prediction', 'recommend', '✨'],
+    ['Live IoT & Camera', 'live-iot', '📡'],
+    ['IoT Cloud Datasets', 'iot-datasets', '☁️'],
     ['Prediction Results', 'results', '🏆'],
     ['Soil Studio (3D)', 'soil', '🌱'],
     ['Soil Analysis', 'soil-analysis', '🧪'],
@@ -27,9 +31,11 @@ const NAV_ITEMS = {
   ],
   admin: [
     ['Admin Overview', 'admin', '📊'],
+    ['IoT Cloud Datasets', 'iot-datasets', '☁️'],
     ['Dataset & EDA', 'datasets', '🗂️'],
     ['Model Performance', 'analytics', '📈'],
     ['Crop Knowledge Base', 'knowledge', '🌾'],
+    ['Live IoT & Camera', 'live-iot', '📡'],
     ['Prediction History', 'history', '🔎'],
   ],
 };
@@ -37,6 +43,8 @@ const NAV_ITEMS = {
 const PAGE_TITLES = {
   dashboard: ['Farmer Dashboard', 'Soil health overview, crop distribution, and ML prediction summary.'],
   recommend: ['AI Crop Prediction', 'Enter soil & environmental parameters for genuine Top-5 crop ranking.'],
+  'live-iot': ['Live IoT Simulation & Camera Analyzer', 'Stream live IoT sensor data, capture soil/root photos directly, and run fused ML predictions.'],
+  'iot-datasets': ['IoT Cloud Datasets & Combined Retraining', 'Upload cloud IoT CSV/JSON files, preserve the original 10K dataset, and retrain ML models.'],
   results: ['AI Crop Prediction Results', 'Top-5 suitable crops ranked by calibrated ML probability and soil-root compatibility.'],
   soil: ['Soil Intelligence Studio', 'Interactive conceptual soil-root studio synced with dataset parameters.'],
   'soil-analysis': ['Soil Analysis Dashboard', 'Explore soil nutrients, pH, moisture, organic matter, and correlation analytics.'],
@@ -60,6 +68,7 @@ export default function App() {
   const [prediction, setPrediction] = useState(null);
   const [predictLoading, setPredictLoading] = useState(false);
   const [predictError, setPredictError] = useState('');
+  const [replayDataset, setReplayDataset] = useState(null);
   const [bootError, setBootError] = useState('');
   const [toastMsg, setToastMsg] = useState('');
 
@@ -77,23 +86,24 @@ export default function App() {
     }
   };
 
-  useEffect(() => {
-    async function loadInitial() {
-      try {
-        const [h, d, m, hist] = await Promise.all([
-          api.health(),
-          api.datasetInfo(),
-          api.modelPerformance(),
-          api.predictionHistory(50),
-        ]);
-        setHealth(h);
-        setDatasetInfo(d);
-        setModelPerf(m);
-        setHistory(hist.history || []);
-      } catch (err) {
-        setBootError(err.message || 'Unable to connect to Django API server on port 8000.');
-      }
+  const loadInitial = async () => {
+    try {
+      const [h, d, m, hist] = await Promise.all([
+        api.health(),
+        api.datasetInfo(),
+        api.modelPerformance(),
+        api.predictionHistory(50),
+      ]);
+      setHealth(h);
+      setDatasetInfo(d);
+      setModelPerf(m);
+      setHistory(hist.history || []);
+    } catch (err) {
+      setBootError(err.message || 'Unable to connect to Django API server on port 8000.');
     }
+  };
+
+  useEffect(() => {
     loadInitial();
   }, []);
 
@@ -251,6 +261,32 @@ export default function App() {
             loading={predictLoading}
             error={predictError}
             onSubmitPredict={handlePredict}
+          />
+        );
+      case 'live-iot':
+        return (
+          <LiveIoTCameraPage
+            soilInput={soilInput}
+            setSoilInput={setSoilInput}
+            datasetInfo={datasetInfo}
+            replayDataset={replayDataset}
+            onOpenResults={(pred) => {
+              setPrediction(pred);
+              navigate('results');
+            }}
+            onRefreshHistory={refreshHistory}
+            showToast={showToast}
+          />
+        );
+      case 'iot-datasets':
+        return (
+          <IoTDatasetsPage
+            onRefreshSystem={loadInitial}
+            onStreamDatasetToLive={(ds) => {
+              setReplayDataset(ds);
+              navigate('live-iot');
+            }}
+            showToast={showToast}
           />
         );
       case 'results':

@@ -14,6 +14,14 @@
   - Separate crop-conditioned regressors trained on `(11 soil features + Candidate Crop)` predict expected `Compatibility_Score` (0–100), `Root_Depth_cm`, `Root_Dry_Biomass_g`, and `Total_Root_Length_cm` for each candidate crop on the user's exact soil.
 - **Data-Grounded Explainability**:
   - Evaluates every soil parameter against the crop's actual dataset interquartile range (25th–75th percentile) and soil-type distribution, highlighting `Optimal`, `Acceptable`, and `Limiting` factors alongside model feature importance.
+- **IoT Cloud Dataset Upload & Combined Retraining (`/api/datasets/upload`, `/api/datasets/retrain`)**:
+  - Upload CSV or JSON soil sensor exports from cloud IoT storage (with automatic column alias normalization for `ph`, `n`, `p`, `k`, `moisture`, `temp`, `ec`, `rainfall`, `soil_type`, `crop`, etc.).
+  - Preserves the original 10,000-record dataset (`RootWise_AI_Synthetic_Soil_Root_Dataset_10000.csv`) intact and merges selected labeled IoT datasets for combined retraining.
+  - Supports batch ML prediction and live simulation replay on uploaded unlabeled or labeled IoT datasets.
+- **Live IoT Sensor Simulation & Telemetry Ingestion (`/api/iot/ingest`)**:
+  - Stream real-time simulated sensor drift or replay uploaded cloud IoT dataset rows at configurable intervals with live updating Recharts telemetry and Top-5 crop recommendations.
+- **Direct Camera Capture & Computer-Vision Sensor Fusion (`/api/analyze-image`)**:
+  - Capture soil/root-zone photos directly via browser camera (`getUserMedia`) or upload images, extract RGB/HSV/iron-redness/dark-humus/ExG green cover/texture-roughness metrics using Pillow & NumPy, fuse them with live IoT sensor readings, and run the trained ML models.
 - **Interactive Dashboards (Preserving Original Prototype Visual Identity)**:
   - **Public Landing Page & Farmer/Admin Portals** matching the green/earthy palette and layout of `Root_Wise_AI_UI_Prototype`.
   - **Soil Intelligence Studio (3D Concept)** synced with all 8 dataset soil textures and 12 crop root profiles.
@@ -157,3 +165,6 @@ Then open `http://127.0.0.1:8000` in your browser.
 - `GET /api/prediction-history` – Returns stored predictions from SQLite.
 - `GET /api/prediction-history/<id>` & `DELETE /api/prediction-history/<id>` – Fetch full prediction payload or delete a record.
 - `GET /api/reports/<filename>` – Serves generated EDA and model evaluation PNG charts.
+- `GET /api/datasets`, `POST /api/datasets/upload`, `POST /api/datasets/retrain`, `POST /api/datasets/<id>/predict-batch` – Manage preserved base + uploaded IoT cloud datasets, run batch predictions, and retrain ML models on combined datasets.
+- `POST /api/iot/ingest`, `GET /api/iot/telemetry` – Ingest live IoT sensor readings and return real-time ML recommendations.
+- `POST /api/analyze-image`, `GET /api/image-analyses` – Analyze camera-captured/uploaded soil & root images with computer vision and fuse with live sensor data.

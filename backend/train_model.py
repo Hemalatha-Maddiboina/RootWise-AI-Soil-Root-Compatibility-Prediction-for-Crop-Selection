@@ -47,12 +47,13 @@ from preprocessing import (
     CATEGORICAL_SOIL_FEATURES,
     DATASET_PATH,
     NUMERICAL_SOIL_FEATURES,
+    ROOT_OUTCOME_COLUMNS,
     SOIL_INPUT_FEATURES,
     TARGET_CROP_COLUMN,
     analyze_dataset,
     build_classifier_preprocessor,
     build_regressor_preprocessor,
-    load_dataset,
+    load_combined_dataset,
 )
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -213,13 +214,15 @@ def generate_model_plots(
         plt.close(fig)
 
 
-def train_and_evaluate() -> Dict[str, Any]:
+def train_and_evaluate(extra_csv_paths: List[Path] | None = None) -> Dict[str, Any]:
     """Run the complete EDA, model training, evaluation, and model export workflow."""
-    print("Loading dataset from:", DATASET_PATH)
-    df = load_dataset(DATASET_PATH)
+    print("Loading base dataset + uploaded IoT datasets...")
+    df_with_source, merge_info = load_combined_dataset(extra_csv_paths)
+    df = df_with_source.drop(columns=["Dataset_Source"], errors="ignore")
 
-    print("Running exploratory dataset analysis...")
+    print(f"Combined training pool: {merge_info['total_rows']} rows across {len(merge_info['sources'])} source(s)")
     dataset_summary = analyze_dataset(df)
+    dataset_summary["training_sources"] = merge_info
     generate_eda_plots(df)
 
     # Separate pre-planting soil inputs and target crop
@@ -415,16 +418,18 @@ def train_and_evaluate() -> Dict[str, Any]:
     best_compat_pipe = None
     best_compat_r2 = -np.inf
     compat_metrics: Dict[str, Any] = {}
+    compat_tr_mask = df_train["Compatibility_Score"].notna()
+    compat_te_mask = df_test["Compatibility_Score"].notna()
     for rname, rest in compat_candidates.items():
         rpipe = Pipeline([
             ("prep", build_regressor_preprocessor()),
             ("reg", rest),
         ])
-        rpipe.fit(Xc_train, df_train["Compatibility_Score"])
-        preds = rpipe.predict(Xc_test)
-        r2 = float(r2_score(df_test["Compatibility_Score"], preds))
-        mae = float(mean_absolute_error(df_test["Compatibility_Score"], preds))
-        rmse = float(np.sqrt(mean_squared_error(df_test["Compatibility_Score"], preds)))
+        rpipe.fit(Xc_train[compat_tr_mask], df_train.loc[compat_tr_mask, "Compatibility_Score"])
+        preds = rpipe.predict(Xc_test[compat_te_mask])
+        r2 = float(r2_score(df_test.loc[compat_te_mask, "Compatibility_Score"], preds))
+        mae = float(mean_absolute_error(df_test.loc[compat_te_mask, "Compatibility_Score"], preds))
+        rmse = float(np.sqrt(mean_squared_error(df_test.loc[compat_te_mask, "Compatibility_Score"], preds)))
         print(f"  Compatibility_Score ({rname}): R2={r2:.4f}, MAE={mae:.4f}, RMSE={rmse:.4f}")
         if r2 > best_compat_r2:
             best_compat_r2 = r2
@@ -443,6 +448,8 @@ def train_and_evaluate() -> Dict[str, Any]:
     }
     root_metrics: Dict[str, Any] = {}
     for target_col, filename in root_targets.items():
+        tr_mask = df_train[target_col].notna()
+        te_mask = df_test[target_col].notna()
         rpipe = Pipeline([
             ("prep", build_regressor_preprocessor()),
             (
@@ -458,11 +465,11 @@ def train_and_evaluate() -> Dict[str, Any]:
                 ),
             ),
         ])
-        rpipe.fit(Xc_train, df_train[target_col])
-        preds = rpipe.predict(Xc_test)
-        r2 = float(r2_score(df_test[target_col], preds))
-        mae = float(mean_absolute_error(df_test[target_col], preds))
-        rmse = float(np.sqrt(mean_squared_error(df_test[target_col], preds)))
+        rpipe.fit(Xc_train[tr_mask], df_train.loc[tr_mask, target_col])
+        preds = rpipe.predict(Xc_test[te_mask])
+        r2 = float(r2_score(df_test.loc[te_mask, target_col], preds))
+        mae = float(mean_absolute_error(df_test.loc[te_mask, target_col], preds))
+        rmse = float(np.sqrt(mean_squared_error(df_test.loc[te_mask, target_col], preds)))
         root_metrics[target_col] = {
             "r2": round(r2, 4),
             "mae": round(mae, 4),

@@ -282,3 +282,139 @@ def validate_soil_input(
         cleaned[col] = round(val, 4)
 
     return cleaned, errors
+
+
+# Common IoT / Cloud sensor header aliases mapped to canonical dataset columns
+IOT_COLUMN_ALIASES: Dict[str, str] = {
+    "soil_type": "Soil_Type",
+    "soiltype": "Soil_Type",
+    "texture": "Soil_Type",
+    "soil_texture": "Soil_Type",
+    "soil_ph": "Soil_pH",
+    "ph": "Soil_pH",
+    "nitrogen": "Nitrogen_mg_kg",
+    "nitrogen_mg_kg": "Nitrogen_mg_kg",
+    "n": "Nitrogen_mg_kg",
+    "phosphorus": "Phosphorus_mg_kg",
+    "phosphorus_mg_kg": "Phosphorus_mg_kg",
+    "p": "Phosphorus_mg_kg",
+    "potassium": "Potassium_mg_kg",
+    "potassium_mg_kg": "Potassium_mg_kg",
+    "k": "Potassium_mg_kg",
+    "soil_moisture": "Soil_Moisture_pct",
+    "soil_moisture_pct": "Soil_Moisture_pct",
+    "moisture": "Soil_Moisture_pct",
+    "soil_temperature": "Soil_Temperature_C",
+    "soil_temperature_c": "Soil_Temperature_C",
+    "temperature": "Soil_Temperature_C",
+    "temp": "Soil_Temperature_C",
+    "ec": "Electrical_Conductivity_dS_m",
+    "electrical_conductivity": "Electrical_Conductivity_dS_m",
+    "electrical_conductivity_ds_m": "Electrical_Conductivity_dS_m",
+    "conductivity": "Electrical_Conductivity_dS_m",
+    "bulk_density": "Bulk_Density_g_cm3",
+    "bulk_density_g_cm3": "Bulk_Density_g_cm3",
+    "organic_matter": "Organic_Matter_pct",
+    "organic_matter_pct": "Organic_Matter_pct",
+    "organic_carbon": "Organic_Matter_pct",
+    "oc": "Organic_Matter_pct",
+    "annual_rainfall": "Annual_Rainfall_mm",
+    "annual_rainfall_mm": "Annual_Rainfall_mm",
+    "rainfall": "Annual_Rainfall_mm",
+    "crop": "Crop",
+    "crop_label": "Crop",
+    "label": "Crop",
+    "root_depth_cm": "Root_Depth_cm",
+    "root_dry_biomass_g": "Root_Dry_Biomass_g",
+    "total_root_length_cm": "Total_Root_Length_cm",
+    "root_health": "Root_Health",
+    "compatibility_score": "Compatibility_Score",
+}
+
+
+def normalize_iot_dataframe(df_raw: pd.DataFrame) -> Tuple[pd.DataFrame, Dict[str, Any]]:
+    """
+    Map common IoT/cloud CSV or JSON headers to canonical RootWise AI schema,
+    validate soil input features, and report whether crop labels are present.
+    """
+    if df_raw.empty:
+        raise ValueError("Uploaded dataset is empty.")
+
+    renamed: Dict[str, str] = {}
+    for col in df_raw.columns:
+        key = str(col).strip().lower().replace(" ", "_").replace("-", "_")
+        if key in IOT_COLUMN_ALIASES:
+            renamed[col] = IOT_COLUMN_ALIASES[key]
+        elif str(col).strip() in SOIL_INPUT_FEATURES + [TARGET_CROP_COLUMN] + ROOT_OUTCOME_COLUMNS:
+            renamed[col] = str(col).strip()
+
+    df = df_raw.rename(columns=renamed).copy()
+    # Keep first occurrence if duplicate mapped columns exist
+    df = df.loc[:, ~df.columns.duplicated()]
+
+    missing_inputs = [c for c in SOIL_INPUT_FEATURES if c not in df.columns]
+    if missing_inputs:
+        raise ValueError(
+            "Uploaded IoT dataset is missing required soil input columns: "
+            + ", ".join(missing_inputs)
+        )
+
+    for col in NUMERICAL_SOIL_FEATURES:
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+
+    df["Soil_Type"] = df["Soil_Type"].astype(str).str.strip()
+    df = df.dropna(subset=SOIL_INPUT_FEATURES).reset_index(drop=True)
+    if df.empty:
+        raise ValueError("No valid rows remained after cleaning numeric soil inputs.")
+
+    has_crop_labels = (
+        TARGET_CROP_COLUMN in df.columns
+        and df[TARGET_CROP_COLUMN].notna().all()
+        and (df[TARGET_CROP_COLUMN].astype(str).str.strip() != "").all()
+    )
+    if has_crop_labels:
+        df[TARGET_CROP_COLUMN] = df[TARGET_CROP_COLUMN].astype(str).str.strip()
+
+    has_root_outcomes = all(c in df.columns for c in ROOT_OUTCOME_COLUMNS)
+    summary = {
+        "row_count": int(len(df)),
+        "columns_detected": list(df.columns),
+        "has_crop_labels": bool(has_crop_labels),
+        "has_root_outcomes": bool(has_root_outcomes),
+        "soil_types_present": sorted(df["Soil_Type"].unique().tolist()),
+        "crops_present": sorted(df[TARGET_CROP_COLUMN].unique().tolist()) if has_crop_labels else [],
+    }
+    return df, summary
+
+
+def load_combined_dataset(extra_csv_paths: List[Path] | None = None) -> Tuple[pd.DataFrame, Dict[str, Any]]:
+    """
+    Load the original 10,000-record dataset and optionally merge labeled IoT cloud
+    datasets while preserving the base dataset intact.
+    """
+    base_df = load_dataset(DATASET_PATH)
+    base_df["Dataset_Source"] = "Base 10K Dataset"
+    frames = [base_df]
+    merged_sources = [{"name": DATASET_PATH.name, "rows": int(len(base_df))}]
+
+    for extra_path in extra_csv_paths or []:
+        if not extra_path.exists():
+            continue
+        extra_raw = pd.read_csv(extra_path)
+        extra_df, meta = normalize_iot_dataframe(extra_raw)
+        if not meta["has_crop_labels"]:
+            continue
+        extra_df["Dataset_Source"] = extra_path.name
+        # Keep rows aligned; post-planting outcomes remain NaN if IoT file only logged soil+crop
+        for col in ROOT_OUTCOME_COLUMNS:
+            if col not in extra_df.columns:
+                extra_df[col] = np.nan
+        frames.append(extra_df[list(base_df.columns)])
+        merged_sources.append({"name": extra_path.name, "rows": int(len(extra_df))})
+
+    combined = pd.concat(frames, ignore_index=True)
+    return combined, {
+        "base_rows": int(len(base_df)),
+        "total_rows": int(len(combined)),
+        "sources": merged_sources,
+    }
