@@ -258,6 +258,7 @@ export default function App() {
             soilInput={soilInput}
             setSoilInput={setSoilInput}
             datasetInfo={datasetInfo}
+            modelPerf={modelPerf}
             loading={predictLoading}
             error={predictError}
             onSubmitPredict={handlePredict}

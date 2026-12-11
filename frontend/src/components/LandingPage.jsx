@@ -1,9 +1,10 @@
 import React from 'react';
+import { EnterpriseHeroArtwork } from './CropIllustration';
 
 export default function LandingPage({ onNavigate, onSwitchRole, datasetInfo, modelPerf }) {
   const totalRecords = datasetInfo?.shape?.rows?.toLocaleString() || '10,000';
   const cropCount = datasetInfo?.crops?.length || 12;
-  const bestModel = modelPerf?.best_model_name || 'Trained ML Classifier';
+  const bestModel = modelPerf?.best_model_name || 'Support Vector Machine';
   const top5Acc = modelPerf?.models?.[0]?.top_5_accuracy
     ? `${(modelPerf.models[0].top_5_accuracy * 100).toFixed(1)}%`
     : '95.7%';
@@ -12,7 +13,7 @@ export default function LandingPage({ onNavigate, onSwitchRole, datasetInfo, mod
     <>
       <section className="hero">
         <div>
-          <div className="eyebrow">AI-powered soil-root crop intelligence</div>
+          <div className="eyebrow">Enterprise AgriTech Platform · ML &amp; IoT Integrated</div>
           <h1>
             Grow Smarter.
             <br />
@@ -21,100 +22,120 @@ export default function LandingPage({ onNavigate, onSwitchRole, datasetInfo, mod
             Harvest Better.
           </h1>
           <p>
-            Analyze your soil&apos;s chemical and physical properties, evaluate soil-root compatibility,
-            and receive data-driven multi-crop recommendations powered by machine learning trained on{' '}
-            <strong>{totalRecords}</strong> soil-root observations across{' '}
-            <strong>{cropCount}</strong> crop classes.
+            An advanced AI platform that predicts crop-soil compatibility by analyzing subterranean
+            root architecture, soil chemistry, and environmental climate. Powered by machine learning trained
+            on <strong>{totalRecords}</strong> multi-parameter records across <strong>{cropCount}</strong> crops.
           </p>
           <div className="hero-actions">
             <button className="btn" onClick={() => onNavigate('recommend')}>
               Run AI Crop Prediction →
             </button>
-            <button className="btn light" onClick={() => onNavigate('dashboard')}>
-              Explore Farmer Portal
+            <button className="btn light" onClick={() => onNavigate('live-iot')}>
+              Live IoT &amp; Camera Studio
             </button>
-            <button className="btn outline" onClick={() => onSwitchRole('admin')}>
-              Model Analytics &amp; Admin
+            <button className="btn outline" onClick={() => onNavigate('dashboard')}>
+              Farmer Dashboard
             </button>
           </div>
-          <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 24 }}>
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 22 }}>
             <span className="pill">Dataset: {totalRecords} Records</span>
-            <span className="pill">Model: {bestModel}</span>
-            <span className="pill">Top-5 Test Accuracy: {top5Acc}</span>
+            <span className="pill">Auto-Selected Model: {bestModel}</span>
+            <span className="pill">Top-5 Suitability: {top5Acc}</span>
           </div>
         </div>
-        <div className="hero-art">
-          <div className="sun" />
-          <div className="field" />
-          <div className="earth" />
-          <div className="plant">🌱</div>
-          <div className="roots">╱╲╱╲</div>
+
+        <div>
+          <EnterpriseHeroArtwork />
         </div>
       </section>
 
-      <section className="section">
-        <div className="eyebrow">Platform capabilities</div>
-        <h2>One platform. Smarter growing decisions.</h2>
+      {/* Floating KPI Strip */}
+      <div className="metric-strip">
+        <div className="metric-strip-inner">
+          <div className="metric-strip-item">
+            <small>REPRESENTED CROPS</small>
+            <strong>{cropCount} Major Crops</strong>
+          </div>
+          <div className="metric-strip-item">
+            <small>SOIL PARAMETERS</small>
+            <strong>11 Nutrients &amp; Physical</strong>
+          </div>
+          <div className="metric-strip-item">
+            <small>ACTIVE ML ENGINE</small>
+            <strong style={{ fontSize: 18 }}>{bestModel}</strong>
+          </div>
+          <div className="metric-strip-item">
+            <small>TOP-5 TEST ACCURACY</small>
+            <strong>{top5Acc}</strong>
+          </div>
+        </div>
+      </div>
+
+      <section className="section" style={{ marginTop: 28 }}>
+        <div className="eyebrow">Platform Architecture</div>
+        <h2>Automated Best-Algorithm Selection &amp; Real-Time Intelligence</h2>
         <p className="sub">
-          An integrated B.Tech CSE-AIML system connecting soil chemistry, root morphology, environmental
-          rainfall context, and explainable multiclass machine learning predictions.
+          RootWise AI continuously evaluates multiple state-of-the-art machine learning models across held-out
+          test data and automatically deploys the highest-performing algorithm for live predictions.
         </p>
+
         <div className="grid">
-          <div className="feature">
-            <div className="ico">🧪</div>
-            <h3>Soil Intelligence</h3>
+          <div className="feature" style={{ border: '2px solid #bce3cb', background: '#f8fdf9' }}>
+            <div className="ico">🏆</div>
+            <h3>Automated Best-Model Engine</h3>
             <p>
-              Capture pH, NPK nutrients, moisture, temperature, EC, bulk density, organic matter,
-              soil texture, and annual rainfall in one validated profile.
+              When training on the base 10,000 dataset or new cloud IoT uploads, the platform benchmarks
+              5 algorithms (SVM, XGBoost, Random Forest, KNN, Decision Tree) and <b>automatically selects the best model</b>
+              to generate final predictions.
             </p>
           </div>
           <div className="feature">
-            <div className="ico">🌿</div>
-            <h3>Root Compatibility</h3>
+            <div className="ico">📡</div>
+            <h3>Cloud IoT Ingestion</h3>
             <p>
-              Predict crop-specific root depth, dry biomass, total root length, and soil-root
-              compatibility scores using leakage-free regression models.
+              Directly ingest real-time telemetry from IoT field probes or upload cloud CSV/JSON exports with
+              automatic header mapping, preserving the original base dataset.
             </p>
           </div>
           <div className="feature">
-            <div className="ico">🤖</div>
-            <h3>Top-5 Crop Ranking</h3>
+            <div className="ico">📷</div>
+            <h3>Computer Vision Soil Analysis</h3>
             <p>
-              Rank all {cropCount} crops with calibrated multiclass probabilities and transparent
-              IQR parameter alignment explanations.
+              Capture soil and root photos live with your camera. Computer-vision extracts redness, humus,
+              texture roughness, and canopy cover, fusing them with live sensor readings.
+            </p>
+          </div>
+          <div className="feature">
+            <div className="ico">🌱</div>
+            <h3>Subterranean Root Modeling</h3>
+            <p>
+              Estimates root depth, biomass, and total length for each candidate crop using auxiliary
+              leakage-free regressors conditioned on soil chemistry and crop species.
             </p>
           </div>
           <div className="feature">
             <div className="ico">📊</div>
-            <h3>Model Performance</h3>
+            <h3>Model Governance &amp; Metrics</h3>
             <p>
-              Compare SVM, XGBoost, Random Forest, KNN, and Decision Tree across stratified
-              test metrics, 5-fold CV, confusion matrices, and feature importance.
-            </p>
-          </div>
-          <div className="feature">
-            <div className="ico">🌍</div>
-            <h3>Soil Analysis Dashboard</h3>
-            <p>
-              Explore nutrient distributions, pH ranges, organic matter, and correlation heatmaps
-              across all 8 soil textures in the dataset.
+              Inspect complete evaluation transparency: 12×12 confusion matrix, stratified cross-validation,
+              per-class precision/recall/F1, and feature importance.
             </p>
           </div>
           <div className="feature">
             <div className="ico">🕘</div>
-            <h3>Persistent History</h3>
+            <h3>Persistent Prediction History</h3>
             <p>
-              Store every soil assessment and Top-5 crop recommendation in SQLite for full
-              auditability, comparison, and report review.
+              Every soil test, live IoT reading, and camera analysis is recorded in SQLite with full input profiles,
+              Top-5 ranked crops, compatibility scores, and timestamps.
             </p>
           </div>
         </div>
       </section>
 
       <footer className="footer">
-        <b>ROOT WISE AI</b>
+        <b>ROOT WISE AI · SMART AGRI-TECH PLATFORM</b>
         <span>
-          Soil-Root Compatibility Prediction for Crop Selection · Trained on {totalRecords} CSV Records
+          Final Year Major Project · Automated Multi-Crop Soil-Root Compatibility
         </span>
       </footer>
     </>

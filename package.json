@@ -1,0 +1,10 @@
+{
+  "name": "rootwise-ai-platform",
+  "version": "1.0.0",
+  "description": "RootWise AI Full-Stack Synthetic Soil-Root Compatibility & ML Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/verify_platform.js"
+  }
+}

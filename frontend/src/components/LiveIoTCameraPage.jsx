@@ -229,6 +229,7 @@ export default function LiveIoTCameraPage({
     const dataUrl = canvas.toDataURL('image/jpeg', 0.9);
     setCapturedDataUrl(dataUrl);
     showToast('Captured image frame from camera');
+    handleAnalyzeCaptured(dataUrl);
   };
 
   const handlePhotoFileUpload = (e) => {
@@ -236,14 +237,16 @@ export default function LiveIoTCameraPage({
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
-      setCapturedDataUrl(String(reader.result));
+      const dataUrl = String(reader.result);
+      setCapturedDataUrl(dataUrl);
       showToast(`Loaded image ${file.name}`);
+      handleAnalyzeCaptured(dataUrl);
     };
     reader.readAsDataURL(file);
   };
 
-  const handleAnalyzeCaptured = async () => {
-    if (!capturedDataUrl) {
+  const handleAnalyzeCaptured = async (imageDataUrl = capturedDataUrl) => {
+    if (!imageDataUrl) {
       setCameraError('Please capture a camera frame or upload a soil/root image first.');
       return;
     }
@@ -251,7 +254,7 @@ export default function LiveIoTCameraPage({
     setCameraError('');
     try {
       const res = await api.analyzeImage({
-        image_base64: capturedDataUrl,
+        image_base64: imageDataUrl,
         soil_data: liveReading,
         apply_camera_soil_type: applyCameraSoilType,
         apply_camera_moisture: applyCameraMoisture,
@@ -434,8 +437,8 @@ export default function LiveIoTCameraPage({
               </button>
             ) : (
               <>
-                <button className="btn" onClick={capturePhoto}>
-                  Capture Photo
+                <button className="btn" onClick={capturePhoto} disabled={analyzingImage}>
+                  {analyzingImage ? 'Predicting from Photo…' : 'Capture & Predict'}
                 </button>
                 <button className="btn outline" onClick={stopCamera}>
                   Stop Camera
@@ -443,13 +446,14 @@ export default function LiveIoTCameraPage({
               </>
             )}
             <label className="btn light" style={{ margin: 0 }}>
-              Upload Soil/Root Photo
+              Upload Soil/Root Photo &amp; Predict
               <input
                 type="file"
                 accept="image/*"
                 capture="environment"
                 style={{ display: 'none' }}
                 onChange={handlePhotoFileUpload}
+                disabled={analyzingImage}
               />
             </label>
           </div>
@@ -537,14 +541,14 @@ export default function LiveIoTCameraPage({
             className="btn"
             style={{ width: '100%', justifyContent: 'center', marginTop: 12 }}
             disabled={!capturedDataUrl || analyzingImage}
-            onClick={handleAnalyzeCaptured}
+            onClick={() => handleAnalyzeCaptured()}
           >
             {analyzingImage ? (
               <>
                 <span className="spinner" /> Analyzing Image &amp; Fusing with Live IoT...
               </>
             ) : (
-              'Analyze Photo + Fuse with Live IoT Data →'
+              'Analyze Photo Again + Fuse with Live IoT Data →'
             )}
           </button>
         </div>
