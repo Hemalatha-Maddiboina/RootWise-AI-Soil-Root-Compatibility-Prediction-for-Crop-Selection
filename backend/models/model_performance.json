@@ -1,0 +1,1432 @@
+{
+  "best_model_name": "Support Vector Machine",
+  "selection_criterion": "Held-out test set Macro F1-score with Top-5 Accuracy tie-breaker",
+  "dataset_split": {
+    "total_records": 10000,
+    "train_records": 8000,
+    "test_records": 2000,
+    "test_size_pct": 20,
+    "stratified": true,
+    "cv_folds": 5,
+    "random_state": 42
+  },
+  "class_names": [
+    "Chickpea",
+    "Cotton",
+    "Groundnut",
+    "Maize",
+    "Pearl millet",
+    "Potato",
+    "Rice",
+    "Sorghum",
+    "Soybean",
+    "Sugarcane",
+    "Tomato",
+    "Wheat"
+  ],
+  "models": [
+    {
+      "model_name": "Support Vector Machine",
+      "train_accuracy": 0.6498,
+      "test_accuracy": 0.5575,
+      "test_precision_macro": 0.5556,
+      "test_recall_macro": 0.5565,
+      "test_f1_macro": 0.5536,
+      "test_precision_weighted": 0.5559,
+      "test_recall_weighted": 0.5575,
+      "test_f1_weighted": 0.5543,
+      "top_3_accuracy": 0.8635,
+      "top_5_accuracy": 0.957,
+      "cv_accuracy_mean": 0.5641,
+      "cv_accuracy_std": 0.0063,
+      "cv_f1_macro_mean": 0.5565,
+      "train_time_sec": 11.995,
+      "inference_ms_per_sample": 1.453,
+      "confusion_matrix": [
+        [
+          110,
+          6,
+          26,
+          0,
+          14,
+          2,
+          0,
+          7,
+          3,
+          0,
+          0,
+          6
+        ],
+        [
+          4,
+          92,
+          5,
+          12,
+          3,
+          3,
+          3,
+          24,
+          5,
+          5,
+          8,
+          9
+        ],
+        [
+          10,
+          6,
+          111,
+          0,
+          5,
+          5,
+          2,
+          10,
+          23,
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          11,
+          9,
+          69,
+          0,
+          11,
+          16,
+          5,
+          16,
+          9,
+          13,
+          14
+        ],
+        [
+          13,
+          4,
+          6,
+          0,
+          118,
+          0,
+          0,
+          22,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          5,
+          9,
+          0,
+          109,
+          4,
+          0,
+          11,
+          2,
+          18,
+          6
+        ],
+        [
+          0,
+          8,
+          3,
+          13,
+          0,
+          3,
+          107,
+          2,
+          3,
+          12,
+          5,
+          5
+        ],
+        [
+          7,
+          21,
+          15,
+          4,
+          28,
+          0,
+          0,
+          76,
+          1,
+          0,
+          1,
+          7
+        ],
+        [
+          7,
+          9,
+          25,
+          8,
+          1,
+          10,
+          6,
+          1,
+          71,
+          2,
+          7,
+          11
+        ],
+        [
+          0,
+          4,
+          1,
+          12,
+          0,
+          4,
+          25,
+          0,
+          1,
+          109,
+          8,
+          2
+        ],
+        [
+          1,
+          10,
+          6,
+          16,
+          1,
+          27,
+          11,
+          3,
+          17,
+          6,
+          48,
+          12
+        ],
+        [
+          12,
+          8,
+          5,
+          14,
+          2,
+          23,
+          1,
+          1,
+          7,
+          0,
+          3,
+          95
+        ]
+      ],
+      "per_class_report": {
+        "Chickpea": {
+          "precision": 0.6587,
+          "recall": 0.6322,
+          "f1_score": 0.6452,
+          "support": 174
+        },
+        "Cotton": {
+          "precision": 0.5083,
+          "recall": 0.5318,
+          "f1_score": 0.5198,
+          "support": 173
+        },
+        "Groundnut": {
+          "precision": 0.5115,
+          "recall": 0.6379,
+          "f1_score": 0.5678,
+          "support": 174
+        },
+        "Maize": {
+          "precision": 0.4395,
+          "recall": 0.3943,
+          "f1_score": 0.4157,
+          "support": 175
+        },
+        "Pearl millet": {
+          "precision": 0.686,
+          "recall": 0.7239,
+          "f1_score": 0.7045,
+          "support": 163
+        },
+        "Potato": {
+          "precision": 0.5533,
+          "recall": 0.6527,
+          "f1_score": 0.5989,
+          "support": 167
+        },
+        "Rice": {
+          "precision": 0.6114,
+          "recall": 0.6646,
+          "f1_score": 0.6369,
+          "support": 161
+        },
+        "Sorghum": {
+          "precision": 0.5033,
+          "recall": 0.475,
+          "f1_score": 0.4887,
+          "support": 160
+        },
+        "Soybean": {
+          "precision": 0.4494,
+          "recall": 0.4494,
+          "f1_score": 0.4494,
+          "support": 158
+        },
+        "Sugarcane": {
+          "precision": 0.7517,
+          "recall": 0.6566,
+          "f1_score": 0.701,
+          "support": 166
+        },
+        "Tomato": {
+          "precision": 0.4286,
+          "recall": 0.3038,
+          "f1_score": 0.3556,
+          "support": 158
+        },
+        "Wheat": {
+          "precision": 0.5655,
+          "recall": 0.5556,
+          "f1_score": 0.5605,
+          "support": 171
+        }
+      },
+      "feature_importance_pct": {}
+    },
+    {
+      "model_name": "XGBoost",
+      "train_accuracy": 0.7688,
+      "test_accuracy": 0.5535,
+      "test_precision_macro": 0.5512,
+      "test_recall_macro": 0.5525,
+      "test_f1_macro": 0.55,
+      "test_precision_weighted": 0.5519,
+      "test_recall_weighted": 0.5535,
+      "test_f1_weighted": 0.5508,
+      "top_3_accuracy": 0.863,
+      "top_5_accuracy": 0.9575,
+      "cv_accuracy_mean": 0.5686,
+      "cv_accuracy_std": 0.006,
+      "cv_f1_macro_mean": 0.562,
+      "train_time_sec": 4.906,
+      "inference_ms_per_sample": 0.0424,
+      "confusion_matrix": [
+        [
+          118,
+          6,
+          21,
+          0,
+          11,
+          2,
+          0,
+          7,
+          4,
+          0,
+          2,
+          3
+        ],
+        [
+          3,
+          86,
+          9,
+          9,
+          1,
+          4,
+          4,
+          22,
+          4,
+          7,
+          9,
+          15
+        ],
+        [
+          15,
+          5,
+          107,
+          0,
+          7,
+          3,
+          2,
+          8,
+          25,
+          0,
+          1,
+          1
+        ],
+        [
+          2,
+          15,
+          9,
+          69,
+          0,
+          11,
+          15,
+          2,
+          13,
+          10,
+          17,
+          12
+        ],
+        [
+          16,
+          2,
+          5,
+          0,
+          117,
+          0,
+          0,
+          23,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          5,
+          8,
+          0,
+          104,
+          4,
+          1,
+          12,
+          0,
+          19,
+          11
+        ],
+        [
+          0,
+          4,
+          3,
+          14,
+          0,
+          3,
+          105,
+          2,
+          5,
+          15,
+          5,
+          5
+        ],
+        [
+          8,
+          13,
+          13,
+          4,
+          27,
+          0,
+          1,
+          85,
+          1,
+          0,
+          0,
+          8
+        ],
+        [
+          6,
+          5,
+          26,
+          4,
+          1,
+          14,
+          5,
+          2,
+          71,
+          2,
+          9,
+          13
+        ],
+        [
+          0,
+          7,
+          1,
+          11,
+          0,
+          2,
+          30,
+          0,
+          3,
+          100,
+          10,
+          2
+        ],
+        [
+          0,
+          5,
+          6,
+          23,
+          1,
+          29,
+          9,
+          3,
+          19,
+          5,
+          46,
+          12
+        ],
+        [
+          9,
+          10,
+          5,
+          12,
+          2,
+          18,
+          1,
+          2,
+          9,
+          0,
+          4,
+          99
+        ]
+      ],
+      "per_class_report": {
+        "Chickpea": {
+          "precision": 0.6592,
+          "recall": 0.6782,
+          "f1_score": 0.6686,
+          "support": 174
+        },
+        "Cotton": {
+          "precision": 0.5409,
+          "recall": 0.4971,
+          "f1_score": 0.5181,
+          "support": 173
+        },
+        "Groundnut": {
+          "precision": 0.5095,
+          "recall": 0.6149,
+          "f1_score": 0.5573,
+          "support": 174
+        },
+        "Maize": {
+          "precision": 0.4481,
+          "recall": 0.3943,
+          "f1_score": 0.4195,
+          "support": 175
+        },
+        "Pearl millet": {
+          "precision": 0.7006,
+          "recall": 0.7178,
+          "f1_score": 0.7091,
+          "support": 163
+        },
+        "Potato": {
+          "precision": 0.5474,
+          "recall": 0.6228,
+          "f1_score": 0.5826,
+          "support": 167
+        },
+        "Rice": {
+          "precision": 0.5966,
+          "recall": 0.6522,
+          "f1_score": 0.6231,
+          "support": 161
+        },
+        "Sorghum": {
+          "precision": 0.5414,
+          "recall": 0.5312,
+          "f1_score": 0.5363,
+          "support": 160
+        },
+        "Soybean": {
+          "precision": 0.4277,
+          "recall": 0.4494,
+          "f1_score": 0.4383,
+          "support": 158
+        },
+        "Sugarcane": {
+          "precision": 0.7194,
+          "recall": 0.6024,
+          "f1_score": 0.6557,
+          "support": 166
+        },
+        "Tomato": {
+          "precision": 0.377,
+          "recall": 0.2911,
+          "f1_score": 0.3286,
+          "support": 158
+        },
+        "Wheat": {
+          "precision": 0.547,
+          "recall": 0.5789,
+          "f1_score": 0.5625,
+          "support": 171
+        }
+      },
+      "feature_importance_pct": {
+        "Soil_Type": 43.32,
+        "Nitrogen_mg_kg": 10.9,
+        "Annual_Rainfall_mm": 10.3,
+        "Soil_Temperature_C": 8.15,
+        "Soil_Moisture_pct": 5.18,
+        "Electrical_Conductivity_dS_m": 5.12,
+        "Potassium_mg_kg": 4.69,
+        "Soil_pH": 4.2,
+        "Phosphorus_mg_kg": 3.95,
+        "Organic_Matter_pct": 2.11,
+        "Bulk_Density_g_cm3": 2.09
+      }
+    },
+    {
+      "model_name": "Random Forest",
+      "train_accuracy": 0.9476,
+      "test_accuracy": 0.553,
+      "test_precision_macro": 0.5485,
+      "test_recall_macro": 0.5511,
+      "test_f1_macro": 0.546,
+      "test_precision_weighted": 0.5487,
+      "test_recall_weighted": 0.553,
+      "test_f1_weighted": 0.5471,
+      "top_3_accuracy": 0.846,
+      "top_5_accuracy": 0.9475,
+      "cv_accuracy_mean": 0.5607,
+      "cv_accuracy_std": 0.0054,
+      "cv_f1_macro_mean": 0.5496,
+      "train_time_sec": 6.216,
+      "inference_ms_per_sample": 0.2657,
+      "confusion_matrix": [
+        [
+          120,
+          3,
+          26,
+          0,
+          15,
+          0,
+          0,
+          4,
+          3,
+          0,
+          0,
+          3
+        ],
+        [
+          4,
+          92,
+          11,
+          14,
+          2,
+          3,
+          2,
+          17,
+          5,
+          8,
+          4,
+          11
+        ],
+        [
+          14,
+          2,
+          115,
+          0,
+          7,
+          3,
+          2,
+          7,
+          23,
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          12,
+          9,
+          68,
+          0,
+          14,
+          16,
+          2,
+          13,
+          11,
+          11,
+          17
+        ],
+        [
+          17,
+          2,
+          5,
+          0,
+          116,
+          0,
+          0,
+          23,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          7,
+          9,
+          0,
+          108,
+          4,
+          0,
+          8,
+          2,
+          17,
+          10
+        ],
+        [
+          0,
+          6,
+          4,
+          13,
+          0,
+          3,
+          101,
+          2,
+          4,
+          19,
+          5,
+          4
+        ],
+        [
+          10,
+          14,
+          15,
+          3,
+          30,
+          0,
+          0,
+          77,
+          0,
+          0,
+          1,
+          10
+        ],
+        [
+          12,
+          7,
+          31,
+          4,
+          1,
+          15,
+          6,
+          1,
+          60,
+          2,
+          7,
+          12
+        ],
+        [
+          0,
+          6,
+          1,
+          10,
+          0,
+          2,
+          29,
+          2,
+          2,
+          107,
+          6,
+          1
+        ],
+        [
+          0,
+          9,
+          7,
+          24,
+          0,
+          28,
+          6,
+          4,
+          14,
+          6,
+          42,
+          18
+        ],
+        [
+          9,
+          8,
+          5,
+          13,
+          0,
+          21,
+          2,
+          3,
+          5,
+          0,
+          5,
+          100
+        ]
+      ],
+      "per_class_report": {
+        "Chickpea": {
+          "precision": 0.6349,
+          "recall": 0.6897,
+          "f1_score": 0.6612,
+          "support": 174
+        },
+        "Cotton": {
+          "precision": 0.5679,
+          "recall": 0.5318,
+          "f1_score": 0.5493,
+          "support": 173
+        },
+        "Groundnut": {
+          "precision": 0.4873,
+          "recall": 0.6609,
+          "f1_score": 0.561,
+          "support": 174
+        },
+        "Maize": {
+          "precision": 0.4304,
+          "recall": 0.3886,
+          "f1_score": 0.4084,
+          "support": 175
+        },
+        "Pearl millet": {
+          "precision": 0.6784,
+          "recall": 0.7117,
+          "f1_score": 0.6946,
+          "support": 163
+        },
+        "Potato": {
+          "precision": 0.5482,
+          "recall": 0.6467,
+          "f1_score": 0.5934,
+          "support": 167
+        },
+        "Rice": {
+          "precision": 0.6012,
+          "recall": 0.6273,
+          "f1_score": 0.614,
+          "support": 161
+        },
+        "Sorghum": {
+          "precision": 0.5423,
+          "recall": 0.4813,
+          "f1_score": 0.5099,
+          "support": 160
+        },
+        "Soybean": {
+          "precision": 0.438,
+          "recall": 0.3797,
+          "f1_score": 0.4068,
+          "support": 158
+        },
+        "Sugarcane": {
+          "precision": 0.6903,
+          "recall": 0.6446,
+          "f1_score": 0.6667,
+          "support": 166
+        },
+        "Tomato": {
+          "precision": 0.4286,
+          "recall": 0.2658,
+          "f1_score": 0.3281,
+          "support": 158
+        },
+        "Wheat": {
+          "precision": 0.5348,
+          "recall": 0.5848,
+          "f1_score": 0.5587,
+          "support": 171
+        }
+      },
+      "feature_importance_pct": {
+        "Nitrogen_mg_kg": 15.51,
+        "Annual_Rainfall_mm": 15.28,
+        "Soil_Temperature_C": 12.49,
+        "Soil_Moisture_pct": 9.26,
+        "Electrical_Conductivity_dS_m": 8.43,
+        "Potassium_mg_kg": 8.17,
+        "Soil_pH": 7.72,
+        "Soil_Type": 7.13,
+        "Phosphorus_mg_kg": 6.73,
+        "Organic_Matter_pct": 4.78,
+        "Bulk_Density_g_cm3": 4.51
+      }
+    },
+    {
+      "model_name": "K-Nearest Neighbors",
+      "train_accuracy": 1.0,
+      "test_accuracy": 0.509,
+      "test_precision_macro": 0.5059,
+      "test_recall_macro": 0.5076,
+      "test_f1_macro": 0.5032,
+      "test_precision_weighted": 0.5067,
+      "test_recall_weighted": 0.509,
+      "test_f1_weighted": 0.5044,
+      "top_3_accuracy": 0.803,
+      "top_5_accuracy": 0.9035,
+      "cv_accuracy_mean": 0.5045,
+      "cv_accuracy_std": 0.0051,
+      "cv_f1_macro_mean": 0.499,
+      "train_time_sec": 0.032,
+      "inference_ms_per_sample": 0.0743,
+      "confusion_matrix": [
+        [
+          115,
+          0,
+          22,
+          1,
+          14,
+          0,
+          0,
+          11,
+          5,
+          0,
+          0,
+          6
+        ],
+        [
+          9,
+          83,
+          8,
+          7,
+          11,
+          2,
+          1,
+          22,
+          7,
+          2,
+          9,
+          12
+        ],
+        [
+          14,
+          6,
+          104,
+          0,
+          6,
+          3,
+          1,
+          15,
+          23,
+          0,
+          1,
+          1
+        ],
+        [
+          4,
+          11,
+          12,
+          61,
+          0,
+          14,
+          14,
+          5,
+          16,
+          6,
+          21,
+          11
+        ],
+        [
+          17,
+          4,
+          0,
+          0,
+          114,
+          0,
+          0,
+          28,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          3,
+          7,
+          10,
+          0,
+          99,
+          4,
+          1,
+          13,
+          1,
+          21,
+          4
+        ],
+        [
+          0,
+          6,
+          5,
+          13,
+          0,
+          3,
+          99,
+          4,
+          6,
+          16,
+          5,
+          4
+        ],
+        [
+          15,
+          19,
+          18,
+          5,
+          38,
+          0,
+          0,
+          59,
+          1,
+          0,
+          1,
+          4
+        ],
+        [
+          10,
+          8,
+          28,
+          4,
+          2,
+          11,
+          5,
+          1,
+          68,
+          0,
+          11,
+          10
+        ],
+        [
+          0,
+          6,
+          1,
+          7,
+          1,
+          6,
+          34,
+          1,
+          4,
+          97,
+          8,
+          1
+        ],
+        [
+          2,
+          11,
+          10,
+          23,
+          2,
+          26,
+          9,
+          5,
+          11,
+          6,
+          36,
+          17
+        ],
+        [
+          18,
+          9,
+          8,
+          16,
+          2,
+          24,
+          2,
+          2,
+          5,
+          0,
+          2,
+          83
+        ]
+      ],
+      "per_class_report": {
+        "Chickpea": {
+          "precision": 0.5529,
+          "recall": 0.6609,
+          "f1_score": 0.6021,
+          "support": 174
+        },
+        "Cotton": {
+          "precision": 0.5,
+          "recall": 0.4798,
+          "f1_score": 0.4897,
+          "support": 173
+        },
+        "Groundnut": {
+          "precision": 0.4664,
+          "recall": 0.5977,
+          "f1_score": 0.5239,
+          "support": 174
+        },
+        "Maize": {
+          "precision": 0.415,
+          "recall": 0.3486,
+          "f1_score": 0.3789,
+          "support": 175
+        },
+        "Pearl millet": {
+          "precision": 0.6,
+          "recall": 0.6994,
+          "f1_score": 0.6459,
+          "support": 163
+        },
+        "Potato": {
+          "precision": 0.5266,
+          "recall": 0.5928,
+          "f1_score": 0.5577,
+          "support": 167
+        },
+        "Rice": {
+          "precision": 0.5858,
+          "recall": 0.6149,
+          "f1_score": 0.6,
+          "support": 161
+        },
+        "Sorghum": {
+          "precision": 0.3831,
+          "recall": 0.3688,
+          "f1_score": 0.3758,
+          "support": 160
+        },
+        "Soybean": {
+          "precision": 0.4277,
+          "recall": 0.4304,
+          "f1_score": 0.429,
+          "support": 158
+        },
+        "Sugarcane": {
+          "precision": 0.7578,
+          "recall": 0.5843,
+          "f1_score": 0.6599,
+          "support": 166
+        },
+        "Tomato": {
+          "precision": 0.313,
+          "recall": 0.2278,
+          "f1_score": 0.2637,
+          "support": 158
+        },
+        "Wheat": {
+          "precision": 0.5425,
+          "recall": 0.4854,
+          "f1_score": 0.5123,
+          "support": 171
+        }
+      },
+      "feature_importance_pct": {}
+    },
+    {
+      "model_name": "Decision Tree",
+      "train_accuracy": 0.6749,
+      "test_accuracy": 0.436,
+      "test_precision_macro": 0.438,
+      "test_recall_macro": 0.4347,
+      "test_f1_macro": 0.4345,
+      "test_precision_weighted": 0.4389,
+      "test_recall_weighted": 0.436,
+      "test_f1_weighted": 0.4357,
+      "top_3_accuracy": 0.675,
+      "top_5_accuracy": 0.783,
+      "cv_accuracy_mean": 0.4245,
+      "cv_accuracy_std": 0.0077,
+      "cv_f1_macro_mean": 0.4191,
+      "train_time_sec": 0.242,
+      "inference_ms_per_sample": 0.0056,
+      "confusion_matrix": [
+        [
+          93,
+          3,
+          29,
+          1,
+          13,
+          5,
+          0,
+          15,
+          8,
+          0,
+          0,
+          7
+        ],
+        [
+          6,
+          60,
+          10,
+          18,
+          3,
+          9,
+          3,
+          17,
+          16,
+          6,
+          14,
+          11
+        ],
+        [
+          18,
+          4,
+          91,
+          2,
+          8,
+          1,
+          0,
+          17,
+          24,
+          1,
+          7,
+          1
+        ],
+        [
+          0,
+          22,
+          9,
+          67,
+          0,
+          9,
+          13,
+          1,
+          12,
+          10,
+          20,
+          12
+        ],
+        [
+          17,
+          6,
+          4,
+          0,
+          89,
+          0,
+          0,
+          47,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          2,
+          6,
+          14,
+          0,
+          84,
+          8,
+          0,
+          12,
+          1,
+          21,
+          14
+        ],
+        [
+          0,
+          5,
+          4,
+          17,
+          1,
+          5,
+          93,
+          4,
+          8,
+          16,
+          6,
+          2
+        ],
+        [
+          15,
+          22,
+          11,
+          3,
+          31,
+          0,
+          1,
+          66,
+          2,
+          0,
+          1,
+          8
+        ],
+        [
+          8,
+          11,
+          29,
+          13,
+          2,
+          15,
+          13,
+          2,
+          38,
+          3,
+          9,
+          15
+        ],
+        [
+          0,
+          4,
+          0,
+          16,
+          0,
+          3,
+          40,
+          0,
+          4,
+          86,
+          12,
+          1
+        ],
+        [
+          3,
+          11,
+          6,
+          31,
+          1,
+          20,
+          12,
+          1,
+          14,
+          7,
+          36,
+          16
+        ],
+        [
+          12,
+          7,
+          5,
+          22,
+          0,
+          23,
+          2,
+          8,
+          8,
+          1,
+          14,
+          69
+        ]
+      ],
+      "per_class_report": {
+        "Chickpea": {
+          "precision": 0.5254,
+          "recall": 0.5345,
+          "f1_score": 0.5299,
+          "support": 174
+        },
+        "Cotton": {
+          "precision": 0.3822,
+          "recall": 0.3468,
+          "f1_score": 0.3636,
+          "support": 173
+        },
+        "Groundnut": {
+          "precision": 0.4461,
+          "recall": 0.523,
+          "f1_score": 0.4815,
+          "support": 174
+        },
+        "Maize": {
+          "precision": 0.3284,
+          "recall": 0.3829,
+          "f1_score": 0.3536,
+          "support": 175
+        },
+        "Pearl millet": {
+          "precision": 0.6014,
+          "recall": 0.546,
+          "f1_score": 0.5723,
+          "support": 163
+        },
+        "Potato": {
+          "precision": 0.4828,
+          "recall": 0.503,
+          "f1_score": 0.4927,
+          "support": 167
+        },
+        "Rice": {
+          "precision": 0.5027,
+          "recall": 0.5776,
+          "f1_score": 0.5376,
+          "support": 161
+        },
+        "Sorghum": {
+          "precision": 0.3708,
+          "recall": 0.4125,
+          "f1_score": 0.3905,
+          "support": 160
+        },
+        "Soybean": {
+          "precision": 0.2603,
+          "recall": 0.2405,
+          "f1_score": 0.25,
+          "support": 158
+        },
+        "Sugarcane": {
+          "precision": 0.6565,
+          "recall": 0.5181,
+          "f1_score": 0.5791,
+          "support": 166
+        },
+        "Tomato": {
+          "precision": 0.2571,
+          "recall": 0.2278,
+          "f1_score": 0.2416,
+          "support": 158
+        },
+        "Wheat": {
+          "precision": 0.4423,
+          "recall": 0.4035,
+          "f1_score": 0.422,
+          "support": 171
+        }
+      },
+      "feature_importance_pct": {
+        "Annual_Rainfall_mm": 18.63,
+        "Nitrogen_mg_kg": 16.94,
+        "Soil_Temperature_C": 13.97,
+        "Soil_Moisture_pct": 8.62,
+        "Electrical_Conductivity_dS_m": 8.47,
+        "Potassium_mg_kg": 8.28,
+        "Soil_pH": 7.94,
+        "Soil_Type": 6.17,
+        "Phosphorus_mg_kg": 5.72,
+        "Organic_Matter_pct": 3.05,
+        "Bulk_Density_g_cm3": 2.2
+      }
+    }
+  ],
+  "global_feature_importance_pct": {
+    "Soil_Type": 43.32,
+    "Nitrogen_mg_kg": 10.9,
+    "Annual_Rainfall_mm": 10.3,
+    "Soil_Temperature_C": 8.15,
+    "Soil_Moisture_pct": 5.18,
+    "Electrical_Conductivity_dS_m": 5.12,
+    "Potassium_mg_kg": 4.69,
+    "Soil_pH": 4.2,
+    "Phosphorus_mg_kg": 3.95,
+    "Organic_Matter_pct": 2.11,
+    "Bulk_Density_g_cm3": 2.09
+  },
+  "auxiliary_regressors": {
+    "Compatibility_Score": {
+      "model_name": "XGBRegressor",
+      "r2": 0.5644,
+      "mae": 3.6361,
+      "rmse": 4.5616
+    },
+    "root_morphology": {
+      "Root_Depth_cm": {
+        "r2": 0.9306,
+        "mae": 6.2984,
+        "rmse": 8.2021
+      },
+      "Root_Dry_Biomass_g": {
+        "r2": 0.8794,
+        "mae": 2.4786,
+        "rmse": 3.2536
+      },
+      "Total_Root_Length_cm": {
+        "r2": 0.7573,
+        "mae": 90.2119,
+        "rmse": 116.7844
+      }
+    }
+  },
+  "methodology_notes": [
+    "Each dataset record maps one soil profile to a single observed crop (single-label multiclass problem).",
+    "Post-planting root outcomes (Root_Depth_cm, Root_Dry_Biomass_g, Total_Root_Length_cm, Root_Health, Compatibility_Score) are excluded from crop classification inputs to prevent data leakage.",
+    "Multiple crop recommendations are produced via calibrated multiclass probability ranking (predict_proba across all 12 crop classes).",
+    "A separate leakage-free regressor trained on (Soil inputs + Candidate Crop) estimates the expected Soil-Root Compatibility Score and root morphology for each candidate crop."
+  ],
+  "report_charts": [
+    "soil_distributions.png",
+    "crop_distribution.png",
+    "correlation_heatmap.png",
+    "feature_importance.png",
+    "model_comparison.png",
+    "confusion_matrix.png"
+  ]
+}

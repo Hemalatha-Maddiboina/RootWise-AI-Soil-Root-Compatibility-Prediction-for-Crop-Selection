@@ -1,0 +1,2304 @@
+{
+  "shape": {
+    "rows": 10000,
+    "columns": 17
+  },
+  "columns": [
+    "Soil_Type",
+    "Soil_pH",
+    "Nitrogen_mg_kg",
+    "Phosphorus_mg_kg",
+    "Potassium_mg_kg",
+    "Soil_Moisture_pct",
+    "Soil_Temperature_C",
+    "Electrical_Conductivity_dS_m",
+    "Bulk_Density_g_cm3",
+    "Organic_Matter_pct",
+    "Annual_Rainfall_mm",
+    "Crop",
+    "Root_Depth_cm",
+    "Root_Dry_Biomass_g",
+    "Total_Root_Length_cm",
+    "Root_Health",
+    "Compatibility_Score"
+  ],
+  "numerical_columns": [
+    "Soil_pH",
+    "Nitrogen_mg_kg",
+    "Phosphorus_mg_kg",
+    "Potassium_mg_kg",
+    "Soil_Moisture_pct",
+    "Soil_Temperature_C",
+    "Electrical_Conductivity_dS_m",
+    "Bulk_Density_g_cm3",
+    "Organic_Matter_pct",
+    "Annual_Rainfall_mm",
+    "Root_Depth_cm",
+    "Root_Dry_Biomass_g",
+    "Total_Root_Length_cm",
+    "Compatibility_Score"
+  ],
+  "categorical_columns": [
+    "Soil_Type",
+    "Crop",
+    "Root_Health"
+  ],
+  "input_features": [
+    "Soil_Type",
+    "Soil_pH",
+    "Nitrogen_mg_kg",
+    "Phosphorus_mg_kg",
+    "Potassium_mg_kg",
+    "Soil_Moisture_pct",
+    "Soil_Temperature_C",
+    "Electrical_Conductivity_dS_m",
+    "Bulk_Density_g_cm3",
+    "Organic_Matter_pct",
+    "Annual_Rainfall_mm"
+  ],
+  "excluded_leakage_columns": [
+    "Root_Depth_cm",
+    "Root_Dry_Biomass_g",
+    "Total_Root_Length_cm",
+    "Root_Health",
+    "Compatibility_Score"
+  ],
+  "target_column": "Crop",
+  "missing_values": {
+    "Soil_Type": 0,
+    "Soil_pH": 0,
+    "Nitrogen_mg_kg": 0,
+    "Phosphorus_mg_kg": 0,
+    "Potassium_mg_kg": 0,
+    "Soil_Moisture_pct": 0,
+    "Soil_Temperature_C": 0,
+    "Electrical_Conductivity_dS_m": 0,
+    "Bulk_Density_g_cm3": 0,
+    "Organic_Matter_pct": 0,
+    "Annual_Rainfall_mm": 0,
+    "Crop": 0,
+    "Root_Depth_cm": 0,
+    "Root_Dry_Biomass_g": 0,
+    "Total_Root_Length_cm": 0,
+    "Root_Health": 0,
+    "Compatibility_Score": 0
+  },
+  "total_missing": 0,
+  "duplicate_rows": 0,
+  "outliers_iqr": {
+    "Soil_pH": {
+      "count": 28,
+      "percentage": 0.28,
+      "lower_fence": 3.995,
+      "upper_fence": 9.075
+    },
+    "Nitrogen_mg_kg": {
+      "count": 57,
+      "percentage": 0.57,
+      "lower_fence": -38.056,
+      "upper_fence": 175.014
+    },
+    "Phosphorus_mg_kg": {
+      "count": 83,
+      "percentage": 0.83,
+      "lower_fence": -3.609,
+      "upper_fence": 53.241
+    },
+    "Potassium_mg_kg": {
+      "count": 121,
+      "percentage": 1.21,
+      "lower_fence": -8.009,
+      "upper_fence": 247.341
+    },
+    "Soil_Moisture_pct": {
+      "count": 0,
+      "percentage": 0.0,
+      "lower_fence": -9.93,
+      "upper_fence": 109.75
+    },
+    "Soil_Temperature_C": {
+      "count": 54,
+      "percentage": 0.54,
+      "lower_fence": 9.655,
+      "upper_fence": 40.815
+    },
+    "Electrical_Conductivity_dS_m": {
+      "count": 524,
+      "percentage": 5.24,
+      "lower_fence": -0.855,
+      "upper_fence": 3.665
+    },
+    "Bulk_Density_g_cm3": {
+      "count": 57,
+      "percentage": 0.57,
+      "lower_fence": 0.99,
+      "upper_fence": 1.79
+    },
+    "Organic_Matter_pct": {
+      "count": 19,
+      "percentage": 0.19,
+      "lower_fence": -0.54,
+      "upper_fence": 3.7
+    },
+    "Annual_Rainfall_mm": {
+      "count": 444,
+      "percentage": 4.44,
+      "lower_fence": -183.241,
+      "upper_fence": 1410.029
+    },
+    "Root_Depth_cm": {
+      "count": 0,
+      "percentage": 0.0,
+      "lower_fence": 5.319,
+      "upper_fence": 194.569
+    },
+    "Root_Dry_Biomass_g": {
+      "count": 729,
+      "percentage": 7.29,
+      "lower_fence": 6.435,
+      "upper_fence": 43.055
+    },
+    "Total_Root_Length_cm": {
+      "count": 259,
+      "percentage": 2.59,
+      "lower_fence": 258.567,
+      "upper_fence": 1361.848
+    },
+    "Compatibility_Score": {
+      "count": 89,
+      "percentage": 0.89,
+      "lower_fence": 68.34,
+      "upper_fence": 104.76
+    }
+  },
+  "numeric_summary": {
+    "Soil_pH": {
+      "min": 4.2,
+      "q25": 5.9,
+      "median": 6.54,
+      "mean": 6.539,
+      "q75": 7.17,
+      "max": 9.2,
+      "std": 0.938
+    },
+    "Nitrogen_mg_kg": {
+      "min": 5.0,
+      "q25": 41.845,
+      "median": 65.215,
+      "mean": 70.726,
+      "q75": 95.112,
+      "max": 220.0,
+      "std": 36.389
+    },
+    "Phosphorus_mg_kg": {
+      "min": 3.0,
+      "q25": 17.71,
+      "median": 24.58,
+      "mean": 25.151,
+      "q75": 31.922,
+      "max": 78.54,
+      "std": 10.706
+    },
+    "Potassium_mg_kg": {
+      "min": 10.0,
+      "q25": 87.748,
+      "median": 118.12,
+      "mean": 121.792,
+      "q75": 151.585,
+      "max": 300.0,
+      "std": 48.689
+    },
+    "Soil_Moisture_pct": {
+      "min": 8.0,
+      "q25": 34.95,
+      "median": 50.02,
+      "mean": 49.987,
+      "q75": 64.87,
+      "max": 95.0,
+      "std": 20.775
+    },
+    "Soil_Temperature_C": {
+      "min": 8.0,
+      "q25": 21.34,
+      "median": 25.36,
+      "mean": 25.143,
+      "q75": 29.13,
+      "max": 42.0,
+      "std": 5.693
+    },
+    "Electrical_Conductivity_dS_m": {
+      "min": 0.14,
+      "q25": 0.84,
+      "median": 1.28,
+      "mean": 1.581,
+      "q75": 1.97,
+      "max": 8.0,
+      "std": 1.109
+    },
+    "Bulk_Density_g_cm3": {
+      "min": 0.9,
+      "q25": 1.29,
+      "median": 1.39,
+      "mean": 1.39,
+      "q75": 1.49,
+      "max": 1.85,
+      "std": 0.151
+    },
+    "Organic_Matter_pct": {
+      "min": 0.2,
+      "q25": 1.05,
+      "median": 1.59,
+      "mean": 1.592,
+      "q75": 2.11,
+      "max": 4.46,
+      "std": 0.747
+    },
+    "Annual_Rainfall_mm": {
+      "min": 100.0,
+      "q25": 414.235,
+      "median": 584.925,
+      "mean": 654.353,
+      "q75": 812.553,
+      "max": 2439.18,
+      "std": 349.267
+    },
+    "Root_Depth_cm": {
+      "min": 34.15,
+      "q25": 76.288,
+      "median": 98.875,
+      "mean": 99.757,
+      "q75": 123.6,
+      "max": 179.2,
+      "std": 31.264
+    },
+    "Root_Dry_Biomass_g": {
+      "min": 9.19,
+      "q25": 20.168,
+      "median": 24.25,
+      "mean": 26.234,
+      "q75": 29.322,
+      "max": 68.75,
+      "std": 9.173
+    },
+    "Total_Root_Length_cm": {
+      "min": 230.62,
+      "q25": 672.297,
+      "median": 807.72,
+      "mean": 815.684,
+      "q75": 948.118,
+      "max": 1750.0,
+      "std": 237.341
+    },
+    "Compatibility_Score": {
+      "min": 54.23,
+      "q25": 81.998,
+      "median": 86.81,
+      "mean": 86.294,
+      "q75": 91.102,
+      "max": 99.0,
+      "std": 6.745
+    }
+  },
+  "crop_distribution": {
+    "Chickpea": 872,
+    "Cotton": 865,
+    "Groundnut": 869,
+    "Maize": 875,
+    "Pearl millet": 815,
+    "Potato": 834,
+    "Rice": 806,
+    "Sorghum": 802,
+    "Soybean": 790,
+    "Sugarcane": 828,
+    "Tomato": 791,
+    "Wheat": 853
+  },
+  "soil_type_distribution": {
+    "Loamy": 2142,
+    "Sandy loam": 1656,
+    "Clay loam": 1370,
+    "Silty": 1288,
+    "Black": 1162,
+    "Red": 1001,
+    "Sandy": 719,
+    "Clay": 662
+  },
+  "root_health_distribution": {
+    "Healthy": 9121,
+    "Moderate": 876,
+    "Poor": 3
+  },
+  "crop_profiles": {
+    "Chickpea": {
+      "sample_count": 872,
+      "preferred_soils": [
+        {
+          "soil_type": "Sandy loam",
+          "share_pct": 24.3
+        },
+        {
+          "soil_type": "Black",
+          "share_pct": 24.1
+        },
+        {
+          "soil_type": "Loamy",
+          "share_pct": 22.0
+        }
+      ],
+      "soil_type_shares": {
+        "Sandy loam": 24.3,
+        "Black": 24.1,
+        "Loamy": 22.0,
+        "Sandy": 7.2,
+        "Clay loam": 6.0,
+        "Red": 5.8,
+        "Silty": 5.5,
+        "Clay": 5.0
+      },
+      "optimal_ranges": {
+        "Soil_pH": {
+          "min": 4.61,
+          "q25": 6.46,
+          "median": 7.03,
+          "mean": 7.03,
+          "q75": 7.59,
+          "max": 9.2
+        },
+        "Nitrogen_mg_kg": {
+          "min": 5.0,
+          "q25": 26.27,
+          "median": 35.41,
+          "mean": 34.76,
+          "q75": 42.97,
+          "max": 88.0
+        },
+        "Phosphorus_mg_kg": {
+          "min": 3.0,
+          "q25": 18.08,
+          "median": 24.81,
+          "mean": 25.18,
+          "q75": 32.29,
+          "max": 53.83
+        },
+        "Potassium_mg_kg": {
+          "min": 10.0,
+          "q25": 76.08,
+          "median": 99.67,
+          "mean": 99.87,
+          "q75": 122.66,
+          "max": 200.83
+        },
+        "Soil_Moisture_pct": {
+          "min": 8.0,
+          "q25": 23.16,
+          "median": 34.5,
+          "mean": 34.82,
+          "q75": 45.43,
+          "max": 91.93
+        },
+        "Soil_Temperature_C": {
+          "min": 8.0,
+          "q25": 19.12,
+          "median": 22.25,
+          "mean": 22.23,
+          "q75": 25.44,
+          "max": 37.46
+        },
+        "Electrical_Conductivity_dS_m": {
+          "min": 0.25,
+          "q25": 0.84,
+          "median": 1.22,
+          "mean": 1.43,
+          "q75": 1.77,
+          "max": 8.0
+        },
+        "Bulk_Density_g_cm3": {
+          "min": 0.9,
+          "q25": 1.31,
+          "median": 1.4,
+          "mean": 1.4,
+          "q75": 1.5,
+          "max": 1.85
+        },
+        "Organic_Matter_pct": {
+          "min": 0.2,
+          "q25": 1.0,
+          "median": 1.45,
+          "mean": 1.5,
+          "q75": 2.03,
+          "max": 3.68
+        },
+        "Annual_Rainfall_mm": {
+          "min": 100.0,
+          "q25": 313.86,
+          "median": 406.11,
+          "mean": 404.06,
+          "q75": 491.33,
+          "max": 826.31
+        }
+      },
+      "root_profile": {
+        "avg_root_depth_cm": 92.97,
+        "avg_root_biomass_g": 19.83,
+        "avg_total_root_length_cm": 715.32,
+        "avg_compatibility_score": 86.79,
+        "healthy_pct": 93.3
+      }
+    },
+    "Cotton": {
+      "sample_count": 865,
+      "preferred_soils": [
+        {
+          "soil_type": "Clay loam",
+          "share_pct": 24.7
+        },
+        {
+          "soil_type": "Loamy",
+          "share_pct": 24.5
+        },
+        {
+          "soil_type": "Black",
+          "share_pct": 22.7
+        }
+      ],
+      "soil_type_shares": {
+        "Clay loam": 24.7,
+        "Loamy": 24.5,
+        "Black": 22.7,
+        "Silty": 5.9,
+        "Sandy": 5.9,
+        "Red": 5.7,
+        "Sandy loam": 5.4,
+        "Clay": 5.2
+      },
+      "optimal_ranges": {
+        "Soil_pH": {
+          "min": 4.24,
+          "q25": 6.39,
+          "median": 6.94,
+          "mean": 6.96,
+          "q75": 7.51,
+          "max": 9.2
+        },
+        "Nitrogen_mg_kg": {
+          "min": 5.0,
+          "q25": 58.67,
+          "median": 75.06,
+          "mean": 74.89,
+          "q75": 91.15,
+          "max": 145.08
+        },
+        "Phosphorus_mg_kg": {
+          "min": 3.0,
+          "q25": 16.05,
+          "median": 21.84,
+          "mean": 21.76,
+          "q75": 27.01,
+          "max": 50.61
+        },
+        "Potassium_mg_kg": {
+          "min": 10.0,
+          "q25": 107.32,
+          "median": 138.71,
+          "mean": 138.85,
+          "q75": 172.16,
+          "max": 271.15
+        },
+        "Soil_Moisture_pct": {
+          "min": 8.0,
+          "q25": 30.0,
+          "median": 42.26,
+          "mean": 41.93,
+          "q75": 52.78,
+          "max": 83.29
+        },
+        "Soil_Temperature_C": {
+          "min": 13.08,
+          "q25": 24.92,
+          "median": 27.88,
+          "mean": 27.97,
+          "q75": 30.82,
+          "max": 42.0
+        },
+        "Electrical_Conductivity_dS_m": {
+          "min": 0.36,
+          "q25": 1.25,
+          "median": 1.79,
+          "mean": 2.13,
+          "q75": 2.68,
+          "max": 8.0
+        },
+        "Bulk_Density_g_cm3": {
+          "min": 0.96,
+          "q25": 1.29,
+          "median": 1.38,
+          "mean": 1.38,
+          "q75": 1.47,
+          "max": 1.83
+        },
+        "Organic_Matter_pct": {
+          "min": 0.2,
+          "q25": 1.08,
+          "median": 1.63,
+          "mean": 1.6,
+          "q75": 2.09,
+          "max": 4.02
+        },
+        "Annual_Rainfall_mm": {
+          "min": 100.0,
+          "q25": 517.11,
+          "median": 660.36,
+          "mean": 662.19,
+          "q75": 813.82,
+          "max": 1341.93
+        }
+      },
+      "root_profile": {
+        "avg_root_depth_cm": 138.81,
+        "avg_root_biomass_g": 34.2,
+        "avg_total_root_length_cm": 996.11,
+        "avg_compatibility_score": 85.85,
+        "healthy_pct": 90.1
+      }
+    },
+    "Groundnut": {
+      "sample_count": 869,
+      "preferred_soils": [
+        {
+          "soil_type": "Loamy",
+          "share_pct": 26.9
+        },
+        {
+          "soil_type": "Red",
+          "share_pct": 24.9
+        },
+        {
+          "soil_type": "Sandy loam",
+          "share_pct": 22.8
+        }
+      ],
+      "soil_type_shares": {
+        "Loamy": 26.9,
+        "Red": 24.9,
+        "Sandy loam": 22.8,
+        "Black": 5.4,
+        "Sandy": 5.4,
+        "Silty": 5.1,
+        "Clay": 5.1,
+        "Clay loam": 4.5
+      },
+      "optimal_ranges": {
+        "Soil_pH": {
+          "min": 4.2,
+          "q25": 5.59,
+          "median": 6.21,
+          "mean": 6.2,
+          "q75": 6.76,
+          "max": 9.18
+        },
+        "Nitrogen_mg_kg": {
+          "min": 5.0,
+          "q25": 26.09,
+          "median": 35.29,
+          "mean": 35.05,
+          "q75": 43.53,
+          "max": 75.59
+        },
+        "Phosphorus_mg_kg": {
+          "min": 3.0,
+          "q25": 19.98,
+          "median": 27.63,
+          "mean": 27.58,
+          "q75": 34.95,
+          "max": 63.08
+        },
+        "Potassium_mg_kg": {
+          "min": 10.0,
+          "q25": 85.2,
+          "median": 111.18,
+          "mean": 110.75,
+          "q75": 136.79,
+          "max": 232.54
+        },
+        "Soil_Moisture_pct": {
+          "min": 8.0,
+          "q25": 34.12,
+          "median": 45.96,
+          "mean": 45.66,
+          "q75": 57.44,
+          "max": 95.0
+        },
+        "Soil_Temperature_C": {
+          "min": 13.76,
+          "q25": 24.02,
+          "median": 26.92,
+          "mean": 26.94,
+          "q75": 30.02,
+          "max": 41.53
+        },
+        "Electrical_Conductivity_dS_m": {
+          "min": 0.15,
+          "q25": 0.69,
+          "median": 1.02,
+          "mean": 1.18,
+          "q75": 1.48,
+          "max": 4.35
+        },
+        "Bulk_Density_g_cm3": {
+          "min": 0.92,
+          "q25": 1.3,
+          "median": 1.41,
+          "mean": 1.41,
+          "q75": 1.51,
+          "max": 1.85
+        },
+        "Organic_Matter_pct": {
+          "min": 0.2,
+          "q25": 1.0,
+          "median": 1.5,
+          "mean": 1.51,
+          "q75": 2.01,
+          "max": 3.84
+        },
+        "Annual_Rainfall_mm": {
+          "min": 100.0,
+          "q25": 454.64,
+          "median": 591.32,
+          "mean": 593.74,
+          "q75": 732.66,
+          "max": 1241.29
+        }
+      },
+      "root_profile": {
+        "avg_root_depth_cm": 83.37,
+        "avg_root_biomass_g": 22.68,
+        "avg_total_root_length_cm": 818.12,
+        "avg_compatibility_score": 86.75,
+        "healthy_pct": 91.4
+      }
+    },
+    "Maize": {
+      "sample_count": 875,
+      "preferred_soils": [
+        {
+          "soil_type": "Sandy loam",
+          "share_pct": 27.4
+        },
+        {
+          "soil_type": "Clay loam",
+          "share_pct": 24.8
+        },
+        {
+          "soil_type": "Loamy",
+          "share_pct": 22.5
+        }
+      ],
+      "soil_type_shares": {
+        "Sandy loam": 27.4,
+        "Clay loam": 24.8,
+        "Loamy": 22.5,
+        "Clay": 5.9,
+        "Sandy": 5.5,
+        "Red": 5.1,
+        "Silty": 4.7,
+        "Black": 4.0
+      },
+      "optimal_ranges": {
+        "Soil_pH": {
+          "min": 4.2,
+          "q25": 5.7,
+          "median": 6.29,
+          "mean": 6.3,
+          "q75": 6.95,
+          "max": 9.2
+        },
+        "Nitrogen_mg_kg": {
+          "min": 5.0,
+          "q25": 77.92,
+          "median": 101.22,
+          "mean": 101.9,
+          "q75": 125.36,
+          "max": 213.9
+        },
+        "Phosphorus_mg_kg": {
+          "min": 3.0,
+          "q25": 20.82,
+          "median": 27.21,
+          "mean": 27.97,
+          "q75": 35.28,
+          "max": 68.71
+        },
+        "Potassium_mg_kg": {
+          "min": 10.0,
+          "q25": 84.71,
+          "median": 114.64,
+          "mean": 115.4,
+          "q75": 145.97,
+          "max": 291.59
+        },
+        "Soil_Moisture_pct": {
+          "min": 8.0,
+          "q25": 43.9,
+          "median": 55.1,
+          "mean": 55.09,
+          "q75": 67.17,
+          "max": 95.0
+        },
+        "Soil_Temperature_C": {
+          "min": 9.29,
+          "q25": 22.09,
+          "median": 25.1,
+          "mean": 25.15,
+          "q75": 28.23,
+          "max": 42.0
+        },
+        "Electrical_Conductivity_dS_m": {
+          "min": 0.18,
+          "q25": 0.69,
+          "median": 0.98,
+          "mean": 1.16,
+          "q75": 1.44,
+          "max": 8.0
+        },
+        "Bulk_Density_g_cm3": {
+          "min": 0.91,
+          "q25": 1.3,
+          "median": 1.4,
+          "mean": 1.4,
+          "q75": 1.5,
+          "max": 1.84
+        },
+        "Organic_Matter_pct": {
+          "min": 0.2,
+          "q25": 1.12,
+          "median": 1.62,
+          "mean": 1.61,
+          "q75": 2.12,
+          "max": 3.58
+        },
+        "Annual_Rainfall_mm": {
+          "min": 100.0,
+          "q25": 498.61,
+          "median": 651.41,
+          "mean": 649.12,
+          "q75": 800.87,
+          "max": 1277.98
+        }
+      },
+      "root_profile": {
+        "avg_root_depth_cm": 111.28,
+        "avg_root_biomass_g": 28.94,
+        "avg_total_root_length_cm": 859.54,
+        "avg_compatibility_score": 86.79,
+        "healthy_pct": 92.3
+      }
+    },
+    "Pearl millet": {
+      "sample_count": 815,
+      "preferred_soils": [
+        {
+          "soil_type": "Sandy",
+          "share_pct": 25.2
+        },
+        {
+          "soil_type": "Sandy loam",
+          "share_pct": 24.4
+        },
+        {
+          "soil_type": "Red",
+          "share_pct": 23.8
+        }
+      ],
+      "soil_type_shares": {
+        "Sandy": 25.2,
+        "Sandy loam": 24.4,
+        "Red": 23.8,
+        "Clay loam": 5.9,
+        "Loamy": 5.5,
+        "Black": 5.4,
+        "Silty": 5.2,
+        "Clay": 4.7
+      },
+      "optimal_ranges": {
+        "Soil_pH": {
+          "min": 5.03,
+          "q25": 6.59,
+          "median": 7.15,
+          "mean": 7.17,
+          "q75": 7.75,
+          "max": 9.2
+        },
+        "Nitrogen_mg_kg": {
+          "min": 5.0,
+          "q25": 29.82,
+          "median": 38.99,
+          "mean": 39.39,
+          "q75": 49.52,
+          "max": 89.12
+        },
+        "Phosphorus_mg_kg": {
+          "min": 3.0,
+          "q25": 13.16,
+          "median": 17.71,
+          "mean": 17.89,
+          "q75": 22.39,
+          "max": 39.3
+        },
+        "Potassium_mg_kg": {
+          "min": 10.46,
+          "q25": 66.75,
+          "median": 87.95,
+          "mean": 89.18,
+          "q75": 112.88,
+          "max": 176.85
+        },
+        "Soil_Moisture_pct": {
+          "min": 8.0,
+          "q25": 16.16,
+          "median": 28.18,
+          "mean": 29.08,
+          "q75": 39.53,
+          "max": 91.91
+        },
+        "Soil_Temperature_C": {
+          "min": 14.88,
+          "q25": 26.89,
+          "median": 29.71,
+          "mean": 29.84,
+          "q75": 32.84,
+          "max": 42.0
+        },
+        "Electrical_Conductivity_dS_m": {
+          "min": 0.57,
+          "q25": 1.77,
+          "median": 2.53,
+          "mean": 2.89,
+          "q75": 3.64,
+          "max": 8.0
+        },
+        "Bulk_Density_g_cm3": {
+          "min": 0.93,
+          "q25": 1.38,
+          "median": 1.47,
+          "mean": 1.47,
+          "q75": 1.58,
+          "max": 1.85
+        },
+        "Organic_Matter_pct": {
+          "min": 0.2,
+          "q25": 0.64,
+          "median": 1.16,
+          "mean": 1.23,
+          "q75": 1.71,
+          "max": 3.62
+        },
+        "Annual_Rainfall_mm": {
+          "min": 100.0,
+          "q25": 261.28,
+          "median": 349.99,
+          "mean": 352.52,
+          "q75": 437.25,
+          "max": 766.01
+        }
+      },
+      "root_profile": {
+        "avg_root_depth_cm": 119.51,
+        "avg_root_biomass_g": 23.18,
+        "avg_total_root_length_cm": 846.3,
+        "avg_compatibility_score": 84.41,
+        "healthy_pct": 89.4
+      }
+    },
+    "Potato": {
+      "sample_count": 834,
+      "preferred_soils": [
+        {
+          "soil_type": "Loamy",
+          "share_pct": 24.7
+        },
+        {
+          "soil_type": "Silty",
+          "share_pct": 24.0
+        },
+        {
+          "soil_type": "Sandy loam",
+          "share_pct": 24.0
+        }
+      ],
+      "soil_type_shares": {
+        "Loamy": 24.7,
+        "Silty": 24.0,
+        "Sandy loam": 24.0,
+        "Black": 6.5,
+        "Red": 5.9,
+        "Clay loam": 5.5,
+        "Sandy": 4.9,
+        "Clay": 4.6
+      },
+      "optimal_ranges": {
+        "Soil_pH": {
+          "min": 4.2,
+          "q25": 5.26,
+          "median": 5.84,
+          "mean": 5.82,
+          "q75": 6.37,
+          "max": 8.47
+        },
+        "Nitrogen_mg_kg": {
+          "min": 5.0,
+          "q25": 61.59,
+          "median": 79.36,
+          "mean": 79.24,
+          "q75": 98.67,
+          "max": 154.63
+        },
+        "Phosphorus_mg_kg": {
+          "min": 3.0,
+          "q25": 20.61,
+          "median": 28.09,
+          "mean": 28.06,
+          "q75": 35.81,
+          "max": 62.09
+        },
+        "Potassium_mg_kg": {
+          "min": 10.0,
+          "q25": 116.22,
+          "median": 149.36,
+          "mean": 151.08,
+          "q75": 185.11,
+          "max": 300.0
+        },
+        "Soil_Moisture_pct": {
+          "min": 8.0,
+          "q25": 50.05,
+          "median": 61.38,
+          "mean": 61.23,
+          "q75": 72.65,
+          "max": 95.0
+        },
+        "Soil_Temperature_C": {
+          "min": 8.0,
+          "q25": 14.74,
+          "median": 18.06,
+          "mean": 18.03,
+          "q75": 21.02,
+          "max": 32.4
+        },
+        "Electrical_Conductivity_dS_m": {
+          "min": 0.18,
+          "q25": 0.66,
+          "median": 0.94,
+          "mean": 1.12,
+          "q75": 1.38,
+          "max": 5.12
+        },
+        "Bulk_Density_g_cm3": {
+          "min": 0.98,
+          "q25": 1.25,
+          "median": 1.37,
+          "mean": 1.36,
+          "q75": 1.47,
+          "max": 1.85
+        },
+        "Organic_Matter_pct": {
+          "min": 0.2,
+          "q25": 1.13,
+          "median": 1.67,
+          "mean": 1.67,
+          "q75": 2.23,
+          "max": 4.46
+        },
+        "Annual_Rainfall_mm": {
+          "min": 100.0,
+          "q25": 462.33,
+          "median": 606.89,
+          "mean": 605.46,
+          "q75": 755.59,
+          "max": 1582.77
+        }
+      },
+      "root_profile": {
+        "avg_root_depth_cm": 55.53,
+        "avg_root_biomass_g": 18.18,
+        "avg_total_root_length_cm": 591.17,
+        "avg_compatibility_score": 86.98,
+        "healthy_pct": 93.0
+      }
+    },
+    "Rice": {
+      "sample_count": 806,
+      "preferred_soils": [
+        {
+          "soil_type": "Loamy",
+          "share_pct": 25.4
+        },
+        {
+          "soil_type": "Clay",
+          "share_pct": 25.1
+        },
+        {
+          "soil_type": "Silty",
+          "share_pct": 21.6
+        }
+      ],
+      "soil_type_shares": {
+        "Loamy": 25.4,
+        "Clay": 25.1,
+        "Silty": 21.6,
+        "Sandy loam": 6.7,
+        "Red": 6.3,
+        "Clay loam": 5.6,
+        "Black": 4.8,
+        "Sandy": 4.5
+      },
+      "optimal_ranges": {
+        "Soil_pH": {
+          "min": 4.2,
+          "q25": 5.6,
+          "median": 6.16,
+          "mean": 6.15,
+          "q75": 6.73,
+          "max": 8.47
+        },
+        "Nitrogen_mg_kg": {
+          "min": 5.0,
+          "q25": 69.44,
+          "median": 92.06,
+          "mean": 91.87,
+          "q75": 115.23,
+          "max": 180.2
+        },
+        "Phosphorus_mg_kg": {
+          "min": 3.0,
+          "q25": 16.45,
+          "median": 22.47,
+          "mean": 22.34,
+          "q75": 28.14,
+          "max": 50.99
+        },
+        "Potassium_mg_kg": {
+          "min": 10.0,
+          "q25": 87.78,
+          "median": 112.39,
+          "mean": 111.84,
+          "q75": 136.13,
+          "max": 246.19
+        },
+        "Soil_Moisture_pct": {
+          "min": 28.01,
+          "q25": 60.63,
+          "median": 71.83,
+          "mean": 71.0,
+          "q75": 83.13,
+          "max": 95.0
+        },
+        "Soil_Temperature_C": {
+          "min": 14.35,
+          "q25": 23.6,
+          "median": 26.55,
+          "mean": 26.7,
+          "q75": 29.77,
+          "max": 41.03
+        },
+        "Electrical_Conductivity_dS_m": {
+          "min": 0.21,
+          "q25": 0.84,
+          "median": 1.17,
+          "mean": 1.39,
+          "q75": 1.79,
+          "max": 6.73
+        },
+        "Bulk_Density_g_cm3": {
+          "min": 0.9,
+          "q25": 1.26,
+          "median": 1.37,
+          "mean": 1.38,
+          "q75": 1.49,
+          "max": 1.85
+        },
+        "Organic_Matter_pct": {
+          "min": 0.2,
+          "q25": 1.18,
+          "median": 1.71,
+          "mean": 1.71,
+          "q75": 2.22,
+          "max": 4.26
+        },
+        "Annual_Rainfall_mm": {
+          "min": 100.0,
+          "q25": 829.08,
+          "median": 1081.9,
+          "mean": 1095.83,
+          "q75": 1369.01,
+          "max": 2439.18
+        }
+      },
+      "root_profile": {
+        "avg_root_depth_cm": 50.96,
+        "avg_root_biomass_g": 16.3,
+        "avg_total_root_length_cm": 382.77,
+        "avg_compatibility_score": 86.41,
+        "healthy_pct": 91.7
+      }
+    },
+    "Sorghum": {
+      "sample_count": 802,
+      "preferred_soils": [
+        {
+          "soil_type": "Red",
+          "share_pct": 24.2
+        },
+        {
+          "soil_type": "Sandy loam",
+          "share_pct": 24.2
+        },
+        {
+          "soil_type": "Black",
+          "share_pct": 23.3
+        }
+      ],
+      "soil_type_shares": {
+        "Red": 24.2,
+        "Sandy loam": 24.2,
+        "Black": 23.3,
+        "Clay loam": 7.5,
+        "Sandy": 5.5,
+        "Loamy": 5.4,
+        "Clay": 5.2,
+        "Silty": 4.7
+      },
+      "optimal_ranges": {
+        "Soil_pH": {
+          "min": 4.2,
+          "q25": 6.23,
+          "median": 6.8,
+          "mean": 6.8,
+          "q75": 7.38,
+          "max": 9.2
+        },
+        "Nitrogen_mg_kg": {
+          "min": 5.0,
+          "q25": 42.68,
+          "median": 54.75,
+          "mean": 54.94,
+          "q75": 67.43,
+          "max": 102.07
+        },
+        "Phosphorus_mg_kg": {
+          "min": 3.0,
+          "q25": 13.75,
+          "median": 19.23,
+          "mean": 19.29,
+          "q75": 24.9,
+          "max": 47.09
+        },
+        "Potassium_mg_kg": {
+          "min": 10.0,
+          "q25": 78.07,
+          "median": 100.8,
+          "mean": 101.06,
+          "q75": 124.91,
+          "max": 211.79
+        },
+        "Soil_Moisture_pct": {
+          "min": 8.0,
+          "q25": 24.19,
+          "median": 35.3,
+          "mean": 35.74,
+          "q75": 46.29,
+          "max": 95.0
+        },
+        "Soil_Temperature_C": {
+          "min": 15.48,
+          "q25": 26.17,
+          "median": 29.06,
+          "mean": 29.05,
+          "q75": 32.03,
+          "max": 42.0
+        },
+        "Electrical_Conductivity_dS_m": {
+          "min": 0.29,
+          "q25": 1.36,
+          "median": 1.97,
+          "mean": 2.32,
+          "q75": 2.93,
+          "max": 8.0
+        },
+        "Bulk_Density_g_cm3": {
+          "min": 0.96,
+          "q25": 1.34,
+          "median": 1.43,
+          "mean": 1.43,
+          "q75": 1.52,
+          "max": 1.78
+        },
+        "Organic_Matter_pct": {
+          "min": 0.2,
+          "q25": 0.8,
+          "median": 1.31,
+          "mean": 1.32,
+          "q75": 1.77,
+          "max": 3.9
+        },
+        "Annual_Rainfall_mm": {
+          "min": 100.0,
+          "q25": 340.65,
+          "median": 446.88,
+          "mean": 444.65,
+          "q75": 548.73,
+          "max": 985.79
+        }
+      },
+      "root_profile": {
+        "avg_root_depth_cm": 129.19,
+        "avg_root_biomass_g": 27.1,
+        "avg_total_root_length_cm": 904.82,
+        "avg_compatibility_score": 85.54,
+        "healthy_pct": 89.4
+      }
+    },
+    "Soybean": {
+      "sample_count": 790,
+      "preferred_soils": [
+        {
+          "soil_type": "Silty",
+          "share_pct": 25.9
+        },
+        {
+          "soil_type": "Loamy",
+          "share_pct": 25.3
+        },
+        {
+          "soil_type": "Clay loam",
+          "share_pct": 24.6
+        }
+      ],
+      "soil_type_shares": {
+        "Silty": 25.9,
+        "Loamy": 25.3,
+        "Clay loam": 24.6,
+        "Sandy": 5.2,
+        "Black": 5.1,
+        "Clay": 5.1,
+        "Sandy loam": 4.9,
+        "Red": 3.9
+      },
+      "optimal_ranges": {
+        "Soil_pH": {
+          "min": 4.2,
+          "q25": 5.82,
+          "median": 6.43,
+          "mean": 6.42,
+          "q75": 7.01,
+          "max": 8.77
+        },
+        "Nitrogen_mg_kg": {
+          "min": 5.0,
+          "q25": 41.38,
+          "median": 54.91,
+          "mean": 54.79,
+          "q75": 67.78,
+          "max": 133.69
+        },
+        "Phosphorus_mg_kg": {
+          "min": 3.0,
+          "q25": 23.76,
+          "median": 31.2,
+          "mean": 31.16,
+          "q75": 39.21,
+          "max": 78.54
+        },
+        "Potassium_mg_kg": {
+          "min": 10.0,
+          "q25": 90.27,
+          "median": 118.38,
+          "mean": 119.38,
+          "q75": 147.95,
+          "max": 300.0
+        },
+        "Soil_Moisture_pct": {
+          "min": 8.0,
+          "q25": 42.87,
+          "median": 54.37,
+          "mean": 54.12,
+          "q75": 65.5,
+          "max": 95.0
+        },
+        "Soil_Temperature_C": {
+          "min": 9.76,
+          "q25": 20.85,
+          "median": 23.98,
+          "mean": 23.96,
+          "q75": 26.95,
+          "max": 35.79
+        },
+        "Electrical_Conductivity_dS_m": {
+          "min": 0.15,
+          "q25": 0.68,
+          "median": 1.0,
+          "mean": 1.16,
+          "q75": 1.49,
+          "max": 6.96
+        },
+        "Bulk_Density_g_cm3": {
+          "min": 0.98,
+          "q25": 1.25,
+          "median": 1.36,
+          "mean": 1.35,
+          "q75": 1.44,
+          "max": 1.83
+        },
+        "Organic_Matter_pct": {
+          "min": 0.2,
+          "q25": 1.35,
+          "median": 1.84,
+          "mean": 1.81,
+          "q75": 2.28,
+          "max": 4.02
+        },
+        "Annual_Rainfall_mm": {
+          "min": 100.0,
+          "q25": 567.83,
+          "median": 724.64,
+          "mean": 720.41,
+          "q75": 891.61,
+          "max": 1405.79
+        }
+      },
+      "root_profile": {
+        "avg_root_depth_cm": 93.13,
+        "avg_root_biomass_g": 27.32,
+        "avg_total_root_length_cm": 910.03,
+        "avg_compatibility_score": 86.84,
+        "healthy_pct": 92.4
+      }
+    },
+    "Sugarcane": {
+      "sample_count": 828,
+      "preferred_soils": [
+        {
+          "soil_type": "Black",
+          "share_pct": 26.4
+        },
+        {
+          "soil_type": "Loamy",
+          "share_pct": 26.1
+        },
+        {
+          "soil_type": "Clay loam",
+          "share_pct": 24.9
+        }
+      ],
+      "soil_type_shares": {
+        "Black": 26.4,
+        "Loamy": 26.1,
+        "Clay loam": 24.9,
+        "Clay": 5.1,
+        "Silty": 4.7,
+        "Sandy loam": 4.6,
+        "Sandy": 4.1,
+        "Red": 4.1
+      },
+      "optimal_ranges": {
+        "Soil_pH": {
+          "min": 4.2,
+          "q25": 5.9,
+          "median": 6.49,
+          "mean": 6.46,
+          "q75": 7.06,
+          "max": 9.2
+        },
+        "Nitrogen_mg_kg": {
+          "min": 5.0,
+          "q25": 83.7,
+          "median": 110.06,
+          "mean": 109.2,
+          "q75": 136.16,
+          "max": 220.0
+        },
+        "Phosphorus_mg_kg": {
+          "min": 3.0,
+          "q25": 18.99,
+          "median": 25.23,
+          "mean": 25.37,
+          "q75": 31.29,
+          "max": 55.29
+        },
+        "Potassium_mg_kg": {
+          "min": 10.0,
+          "q25": 120.75,
+          "median": 158.17,
+          "mean": 158.7,
+          "q75": 195.66,
+          "max": 300.0
+        },
+        "Soil_Moisture_pct": {
+          "min": 17.93,
+          "q25": 55.32,
+          "median": 66.97,
+          "mean": 66.7,
+          "q75": 78.05,
+          "max": 95.0
+        },
+        "Soil_Temperature_C": {
+          "min": 13.91,
+          "q25": 24.95,
+          "median": 28.09,
+          "mean": 28.06,
+          "q75": 31.11,
+          "max": 42.0
+        },
+        "Electrical_Conductivity_dS_m": {
+          "min": 0.23,
+          "q25": 1.04,
+          "median": 1.52,
+          "mean": 1.72,
+          "q75": 2.11,
+          "max": 7.58
+        },
+        "Bulk_Density_g_cm3": {
+          "min": 0.93,
+          "q25": 1.29,
+          "median": 1.38,
+          "mean": 1.38,
+          "q75": 1.47,
+          "max": 1.85
+        },
+        "Organic_Matter_pct": {
+          "min": 0.2,
+          "q25": 1.2,
+          "median": 1.67,
+          "mean": 1.7,
+          "q75": 2.18,
+          "max": 3.77
+        },
+        "Annual_Rainfall_mm": {
+          "min": 100.0,
+          "q25": 944.94,
+          "median": 1210.45,
+          "mean": 1218.84,
+          "q75": 1510.13,
+          "max": 2417.85
+        }
+      },
+      "root_profile": {
+        "avg_root_depth_cm": 148.17,
+        "avg_root_biomass_g": 49.7,
+        "avg_total_root_length_cm": 1266.25,
+        "avg_compatibility_score": 86.35,
+        "healthy_pct": 90.6
+      }
+    },
+    "Tomato": {
+      "sample_count": 791,
+      "preferred_soils": [
+        {
+          "soil_type": "Loamy",
+          "share_pct": 27.4
+        },
+        {
+          "soil_type": "Sandy loam",
+          "share_pct": 24.5
+        },
+        {
+          "soil_type": "Silty",
+          "share_pct": 23.9
+        }
+      ],
+      "soil_type_shares": {
+        "Loamy": 27.4,
+        "Sandy loam": 24.5,
+        "Silty": 23.9,
+        "Black": 5.8,
+        "Sandy": 4.9,
+        "Red": 4.9,
+        "Clay loam": 4.6,
+        "Clay": 3.9
+      },
+      "optimal_ranges": {
+        "Soil_pH": {
+          "min": 4.2,
+          "q25": 5.7,
+          "median": 6.26,
+          "mean": 6.28,
+          "q75": 6.86,
+          "max": 8.57
+        },
+        "Nitrogen_mg_kg": {
+          "min": 5.0,
+          "q25": 65.49,
+          "median": 86.7,
+          "mean": 88.5,
+          "q75": 109.68,
+          "max": 188.97
+        },
+        "Phosphorus_mg_kg": {
+          "min": 3.0,
+          "q25": 22.25,
+          "median": 30.35,
+          "mean": 30.4,
+          "q75": 38.4,
+          "max": 66.61
+        },
+        "Potassium_mg_kg": {
+          "min": 10.0,
+          "q25": 112.62,
+          "median": 149.96,
+          "mean": 151.02,
+          "q75": 188.91,
+          "max": 300.0
+        },
+        "Soil_Moisture_pct": {
+          "min": 8.0,
+          "q25": 46.52,
+          "median": 57.82,
+          "mean": 58.28,
+          "q75": 70.71,
+          "max": 95.0
+        },
+        "Soil_Temperature_C": {
+          "min": 10.73,
+          "q25": 20.92,
+          "median": 23.85,
+          "mean": 23.82,
+          "q75": 26.87,
+          "max": 39.2
+        },
+        "Electrical_Conductivity_dS_m": {
+          "min": 0.14,
+          "q25": 0.79,
+          "median": 1.15,
+          "mean": 1.35,
+          "q75": 1.67,
+          "max": 5.61
+        },
+        "Bulk_Density_g_cm3": {
+          "min": 0.9,
+          "q25": 1.26,
+          "median": 1.37,
+          "mean": 1.37,
+          "q75": 1.48,
+          "max": 1.85
+        },
+        "Organic_Matter_pct": {
+          "min": 0.2,
+          "q25": 1.08,
+          "median": 1.7,
+          "mean": 1.67,
+          "q75": 2.24,
+          "max": 3.81
+        },
+        "Annual_Rainfall_mm": {
+          "min": 100.0,
+          "q25": 475.94,
+          "median": 630.54,
+          "mean": 643.31,
+          "q75": 810.4,
+          "max": 1423.73
+        }
+      },
+      "root_profile": {
+        "avg_root_depth_cm": 69.42,
+        "avg_root_biomass_g": 21.72,
+        "avg_total_root_length_cm": 723.01,
+        "avg_compatibility_score": 86.5,
+        "healthy_pct": 89.9
+      }
+    },
+    "Wheat": {
+      "sample_count": 853,
+      "preferred_soils": [
+        {
+          "soil_type": "Silty",
+          "share_pct": 25.4
+        },
+        {
+          "soil_type": "Clay loam",
+          "share_pct": 25.0
+        },
+        {
+          "soil_type": "Loamy",
+          "share_pct": 20.5
+        }
+      ],
+      "soil_type_shares": {
+        "Silty": 25.4,
+        "Clay loam": 25.0,
+        "Loamy": 20.5,
+        "Sandy": 8.2,
+        "Red": 5.6,
+        "Black": 5.3,
+        "Clay": 5.2,
+        "Sandy loam": 4.8
+      },
+      "optimal_ranges": {
+        "Soil_pH": {
+          "min": 4.2,
+          "q25": 6.18,
+          "median": 6.85,
+          "mean": 6.84,
+          "q75": 7.49,
+          "max": 9.2
+        },
+        "Nitrogen_mg_kg": {
+          "min": 5.0,
+          "q25": 65.48,
+          "median": 84.9,
+          "mean": 85.05,
+          "q75": 105.2,
+          "max": 179.6
+        },
+        "Phosphorus_mg_kg": {
+          "min": 3.0,
+          "q25": 18.17,
+          "median": 24.79,
+          "mean": 24.82,
+          "q75": 31.48,
+          "max": 57.41
+        },
+        "Potassium_mg_kg": {
+          "min": 10.0,
+          "q25": 85.96,
+          "median": 115.82,
+          "mean": 115.42,
+          "q75": 144.18,
+          "max": 228.48
+        },
+        "Soil_Moisture_pct": {
+          "min": 8.0,
+          "q25": 35.11,
+          "median": 48.76,
+          "mean": 47.63,
+          "q75": 59.95,
+          "max": 90.98
+        },
+        "Soil_Temperature_C": {
+          "min": 8.0,
+          "q25": 17.34,
+          "median": 20.25,
+          "mean": 20.23,
+          "q75": 23.06,
+          "max": 36.32
+        },
+        "Electrical_Conductivity_dS_m": {
+          "min": 0.17,
+          "q25": 0.7,
+          "median": 1.03,
+          "mean": 1.18,
+          "q75": 1.46,
+          "max": 6.85
+        },
+        "Bulk_Density_g_cm3": {
+          "min": 0.91,
+          "q25": 1.25,
+          "median": 1.36,
+          "mean": 1.36,
+          "q75": 1.46,
+          "max": 1.85
+        },
+        "Organic_Matter_pct": {
+          "min": 0.2,
+          "q25": 1.25,
+          "median": 1.77,
+          "mean": 1.77,
+          "q75": 2.28,
+          "max": 3.72
+        },
+        "Annual_Rainfall_mm": {
+          "min": 100.0,
+          "q25": 376.79,
+          "median": 487.18,
+          "mean": 486.73,
+          "q75": 603.84,
+          "max": 1000.04
+        }
+      },
+      "root_profile": {
+        "avg_root_depth_cm": 102.04,
+        "avg_root_biomass_g": 25.34,
+        "avg_total_root_length_cm": 764.56,
+        "avg_compatibility_score": 86.25,
+        "healthy_pct": 90.7
+      }
+    }
+  },
+  "soil_type_stats": {
+    "Black": {
+      "count": 1162,
+      "avg_ph": 6.67,
+      "avg_nitrogen": 69.61,
+      "avg_phosphorus": 24.21,
+      "avg_potassium": 120.9,
+      "avg_moisture": 47.54,
+      "avg_organic_matter": 1.51,
+      "avg_bulk_density": 1.42,
+      "avg_compatibility": 86.36,
+      "top_crops": [
+        {
+          "crop": "Sugarcane",
+          "count": 219
+        },
+        {
+          "crop": "Chickpea",
+          "count": 210
+        },
+        {
+          "crop": "Cotton",
+          "count": 196
+        },
+        {
+          "crop": "Sorghum",
+          "count": 187
+        }
+      ]
+    },
+    "Clay": {
+      "count": 662,
+      "avg_ph": 6.43,
+      "avg_nitrogen": 75.13,
+      "avg_phosphorus": 23.75,
+      "avg_potassium": 120.46,
+      "avg_moisture": 54.91,
+      "avg_organic_matter": 1.6,
+      "avg_bulk_density": 1.48,
+      "avg_compatibility": 83.99,
+      "top_crops": [
+        {
+          "crop": "Rice",
+          "count": 202
+        },
+        {
+          "crop": "Maize",
+          "count": 52
+        },
+        {
+          "crop": "Cotton",
+          "count": 45
+        },
+        {
+          "crop": "Chickpea",
+          "count": 44
+        }
+      ]
+    },
+    "Clay loam": {
+      "count": 1370,
+      "avg_ph": 6.6,
+      "avg_nitrogen": 80.24,
+      "avg_phosphorus": 25.5,
+      "avg_potassium": 127.22,
+      "avg_moisture": 52.0,
+      "avg_organic_matter": 1.8,
+      "avg_bulk_density": 1.38,
+      "avg_compatibility": 87.02,
+      "top_crops": [
+        {
+          "crop": "Maize",
+          "count": 217
+        },
+        {
+          "crop": "Cotton",
+          "count": 214
+        },
+        {
+          "crop": "Wheat",
+          "count": 213
+        },
+        {
+          "crop": "Sugarcane",
+          "count": 206
+        }
+      ]
+    },
+    "Loamy": {
+      "count": 2142,
+      "avg_ph": 6.46,
+      "avg_nitrogen": 73.53,
+      "avg_phosphorus": 26.44,
+      "avg_potassium": 127.12,
+      "avg_moisture": 52.57,
+      "avg_organic_matter": 1.99,
+      "avg_bulk_density": 1.3,
+      "avg_compatibility": 87.77,
+      "top_crops": [
+        {
+          "crop": "Groundnut",
+          "count": 234
+        },
+        {
+          "crop": "Tomato",
+          "count": 217
+        },
+        {
+          "crop": "Sugarcane",
+          "count": 216
+        },
+        {
+          "crop": "Cotton",
+          "count": 212
+        }
+      ]
+    },
+    "Red": {
+      "count": 1001,
+      "avg_ph": 6.62,
+      "avg_nitrogen": 56.16,
+      "avg_phosphorus": 23.51,
+      "avg_potassium": 111.41,
+      "avg_moisture": 43.65,
+      "avg_organic_matter": 1.04,
+      "avg_bulk_density": 1.48,
+      "avg_compatibility": 85.11,
+      "top_crops": [
+        {
+          "crop": "Groundnut",
+          "count": 216
+        },
+        {
+          "crop": "Sorghum",
+          "count": 194
+        },
+        {
+          "crop": "Pearl millet",
+          "count": 194
+        },
+        {
+          "crop": "Chickpea",
+          "count": 51
+        }
+      ]
+    },
+    "Sandy": {
+      "count": 719,
+      "avg_ph": 6.73,
+      "avg_nitrogen": 63.69,
+      "avg_phosphorus": 23.85,
+      "avg_potassium": 115.21,
+      "avg_moisture": 44.22,
+      "avg_organic_matter": 0.86,
+      "avg_bulk_density": 1.55,
+      "avg_compatibility": 83.08,
+      "top_crops": [
+        {
+          "crop": "Pearl millet",
+          "count": 205
+        },
+        {
+          "crop": "Wheat",
+          "count": 70
+        },
+        {
+          "crop": "Chickpea",
+          "count": 63
+        },
+        {
+          "crop": "Cotton",
+          "count": 51
+        }
+      ]
+    },
+    "Sandy loam": {
+      "count": 1656,
+      "avg_ph": 6.52,
+      "avg_nitrogen": 66.23,
+      "avg_phosphorus": 24.91,
+      "avg_potassium": 117.83,
+      "avg_moisture": 47.4,
+      "avg_organic_matter": 1.25,
+      "avg_bulk_density": 1.45,
+      "avg_compatibility": 86.62,
+      "top_crops": [
+        {
+          "crop": "Maize",
+          "count": 240
+        },
+        {
+          "crop": "Chickpea",
+          "count": 212
+        },
+        {
+          "crop": "Potato",
+          "count": 200
+        },
+        {
+          "crop": "Pearl millet",
+          "count": 199
+        }
+      ]
+    },
+    "Silty": {
+      "count": 1288,
+      "avg_ph": 6.39,
+      "avg_nitrogen": 75.73,
+      "avg_phosphorus": 26.53,
+      "avg_potassium": 125.49,
+      "avg_moisture": 54.7,
+      "avg_organic_matter": 2.07,
+      "avg_bulk_density": 1.25,
+      "avg_compatibility": 86.48,
+      "top_crops": [
+        {
+          "crop": "Wheat",
+          "count": 217
+        },
+        {
+          "crop": "Soybean",
+          "count": 205
+        },
+        {
+          "crop": "Potato",
+          "count": 200
+        },
+        {
+          "crop": "Tomato",
+          "count": 189
+        }
+      ]
+    }
+  },
+  "correlation_matrix": {
+    "columns": [
+      "Soil_pH",
+      "Nitrogen_mg_kg",
+      "Phosphorus_mg_kg",
+      "Potassium_mg_kg",
+      "Soil_Moisture_pct",
+      "Soil_Temperature_C",
+      "Electrical_Conductivity_dS_m",
+      "Bulk_Density_g_cm3",
+      "Organic_Matter_pct",
+      "Annual_Rainfall_mm",
+      "Root_Depth_cm",
+      "Root_Dry_Biomass_g",
+      "Total_Root_Length_cm",
+      "Compatibility_Score"
+    ],
+    "values": [
+      [
+        1.0,
+        -0.126,
+        -0.097,
+        -0.1,
+        -0.206,
+        0.098,
+        0.138,
+        0.057,
+        -0.07,
+        -0.146,
+        0.256,
+        0.071,
+        0.12,
+        -0.034
+      ],
+      [
+        -0.126,
+        1.0,
+        0.06,
+        0.193,
+        0.324,
+        -0.053,
+        -0.097,
+        -0.076,
+        0.086,
+        0.34,
+        0.032,
+        0.27,
+        0.06,
+        0.008
+      ],
+      [
+        -0.097,
+        0.06,
+        1.0,
+        0.087,
+        0.117,
+        -0.119,
+        -0.167,
+        -0.071,
+        0.05,
+        0.053,
+        -0.152,
+        -0.018,
+        -0.021,
+        0.036
+      ],
+      [
+        -0.1,
+        0.193,
+        0.087,
+        1.0,
+        0.176,
+        -0.063,
+        -0.068,
+        -0.053,
+        0.06,
+        0.17,
+        -0.009,
+        0.185,
+        0.098,
+        0.012
+      ],
+      [
+        -0.206,
+        0.324,
+        0.117,
+        0.176,
+        1.0,
+        -0.095,
+        -0.176,
+        -0.09,
+        0.094,
+        0.361,
+        -0.239,
+        0.085,
+        -0.094,
+        0.044
+      ],
+      [
+        0.098,
+        -0.053,
+        -0.119,
+        -0.063,
+        -0.095,
+        1.0,
+        0.214,
+        0.072,
+        -0.073,
+        0.086,
+        0.337,
+        0.238,
+        0.24,
+        -0.035
+      ],
+      [
+        0.138,
+        -0.097,
+        -0.167,
+        -0.068,
+        -0.176,
+        0.214,
+        1.0,
+        0.071,
+        -0.081,
+        -0.084,
+        0.255,
+        0.075,
+        0.11,
+        -0.223
+      ],
+      [
+        0.057,
+        -0.076,
+        -0.071,
+        -0.053,
+        -0.09,
+        0.072,
+        0.071,
+        1.0,
+        -0.293,
+        -0.075,
+        0.04,
+        -0.04,
+        -0.007,
+        -0.168
+      ],
+      [
+        -0.07,
+        0.086,
+        0.05,
+        0.06,
+        0.094,
+        -0.073,
+        -0.081,
+        -0.293,
+        1.0,
+        0.091,
+        -0.059,
+        0.049,
+        -0.008,
+        0.078
+      ],
+      [
+        -0.146,
+        0.34,
+        0.053,
+        0.17,
+        0.361,
+        0.086,
+        -0.084,
+        -0.075,
+        0.091,
+        1.0,
+        -0.005,
+        0.317,
+        0.095,
+        0.02
+      ],
+      [
+        0.256,
+        0.032,
+        -0.152,
+        -0.009,
+        -0.239,
+        0.337,
+        0.255,
+        0.04,
+        -0.059,
+        -0.005,
+        1.0,
+        0.749,
+        0.76,
+        0.075
+      ],
+      [
+        0.071,
+        0.27,
+        -0.018,
+        0.185,
+        0.085,
+        0.238,
+        0.075,
+        -0.04,
+        0.049,
+        0.317,
+        0.749,
+        1.0,
+        0.763,
+        0.144
+      ],
+      [
+        0.12,
+        0.06,
+        -0.021,
+        0.098,
+        -0.094,
+        0.24,
+        0.11,
+        -0.007,
+        -0.008,
+        0.095,
+        0.76,
+        0.763,
+        1.0,
+        0.152
+      ],
+      [
+        -0.034,
+        0.008,
+        0.036,
+        0.012,
+        0.044,
+        -0.035,
+        -0.223,
+        -0.168,
+        0.078,
+        0.02,
+        0.075,
+        0.144,
+        0.152,
+        1.0
+      ]
+    ]
+  },
+  "soil_types": [
+    "Black",
+    "Clay",
+    "Clay loam",
+    "Loamy",
+    "Red",
+    "Sandy",
+    "Sandy loam",
+    "Silty"
+  ],
+  "crops": [
+    "Chickpea",
+    "Cotton",
+    "Groundnut",
+    "Maize",
+    "Pearl millet",
+    "Potato",
+    "Rice",
+    "Sorghum",
+    "Soybean",
+    "Sugarcane",
+    "Tomato",
+    "Wheat"
+  ],
+  "feature_metadata": {
+    "Soil_Type": {
+      "label": "Soil Texture / Type",
+      "unit": "",
+      "type": "categorical"
+    },
+    "Soil_pH": {
+      "label": "Soil pH",
+      "unit": "pH",
+      "type": "numerical",
+      "min": 3.5,
+      "max": 9.8
+    },
+    "Nitrogen_mg_kg": {
+      "label": "Nitrogen (N)",
+      "unit": "mg/kg",
+      "type": "numerical",
+      "min": 0.0,
+      "max": 350.0
+    },
+    "Phosphorus_mg_kg": {
+      "label": "Phosphorus (P)",
+      "unit": "mg/kg",
+      "type": "numerical",
+      "min": 0.0,
+      "max": 150.0
+    },
+    "Potassium_mg_kg": {
+      "label": "Potassium (K)",
+      "unit": "mg/kg",
+      "type": "numerical",
+      "min": 0.0,
+      "max": 450.0
+    },
+    "Soil_Moisture_pct": {
+      "label": "Soil Moisture",
+      "unit": "%",
+      "type": "numerical",
+      "min": 1.0,
+      "max": 100.0
+    },
+    "Soil_Temperature_C": {
+      "label": "Soil Temperature",
+      "unit": "\u00b0C",
+      "type": "numerical",
+      "min": 0.0,
+      "max": 50.0
+    },
+    "Electrical_Conductivity_dS_m": {
+      "label": "Electrical Conductivity (EC)",
+      "unit": "dS/m",
+      "type": "numerical",
+      "min": 0.05,
+      "max": 15.0
+    },
+    "Bulk_Density_g_cm3": {
+      "label": "Bulk Density",
+      "unit": "g/cm\u00b3",
+      "type": "numerical",
+      "min": 0.6,
+      "max": 2.2
+    },
+    "Organic_Matter_pct": {
+      "label": "Organic Matter",
+      "unit": "%",
+      "type": "numerical",
+      "min": 0.05,
+      "max": 10.0
+    },
+    "Annual_Rainfall_mm": {
+      "label": "Annual Rainfall",
+      "unit": "mm",
+      "type": "numerical",
+      "min": 50.0,
+      "max": 3500.0
+    }
+  }
+}

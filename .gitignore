@@ -1,0 +1,27 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# SQLite local runtime databases
+backend/database/*.db
+backend/database/*.sqlite3
+
+# Uploaded runtime captures / temporary uploads
+backend/media/captures/
+backend/dataset/iot_uploads/
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+.vite/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
