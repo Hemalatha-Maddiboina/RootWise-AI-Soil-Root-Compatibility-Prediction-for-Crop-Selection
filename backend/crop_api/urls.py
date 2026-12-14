@@ -1,5 +1,5 @@
 from django.urls import path
-from . import views
+from . import iot_hardware, views
 
 urlpatterns = [
     path("health", views.health, name="api-health"),
@@ -20,6 +20,7 @@ urlpatterns = [
     # Live IoT Sensor Simulation & Telemetry Ingestion
     path("iot/ingest", views.iot_ingest, name="api-iot-ingest"),
     path("iot/telemetry", views.iot_ingest, name="api-iot-telemetry"),
+    path("iot/hardware", iot_hardware.hardware_state, name="api-iot-hardware"),
     # Direct Camera Capture & Computer Vision + Sensor Fusion
     path("analyze-image", views.analyze_image, name="api-analyze-image"),
     path("image-analyses", views.list_image_analyses, name="api-image-analyses"),

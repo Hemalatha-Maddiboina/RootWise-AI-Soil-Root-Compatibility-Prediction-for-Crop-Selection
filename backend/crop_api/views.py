@@ -17,6 +17,7 @@ from django.http import FileResponse, Http404, HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_http_methods
 
+from crop_api.iot_hardware import ingest_hardware
 from crop_api.models import (
     DatasetUpload,
     IoTTelemetryRecord,
@@ -475,6 +476,14 @@ def iot_ingest(request):
         body = json.loads(request.body.decode("utf-8"))
     except Exception:
         return JsonResponse({"error": "Invalid JSON payload."}, status=400)
+
+    if not isinstance(body, dict):
+        return JsonResponse({"error": "JSON body must be an object."}, status=400)
+    # Hardware requests are authenticated; anonymous ones can never claim to be hardware.
+    if "X-Device-Key" in request.headers:
+        return ingest_hardware(request, body)
+    if str(body.get("source", "")).lower().startswith("hardware"):
+        return JsonResponse({"error": "Hardware data requires X-Device-Key."}, status=401)
 
     try:
         device_id = str(body.get("device_id", "IOT-SOIL-NODE-01"))

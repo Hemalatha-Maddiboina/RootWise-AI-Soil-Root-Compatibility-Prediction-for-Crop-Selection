@@ -68,6 +68,9 @@ export const api = {
       body: JSON.stringify(payload),
     }),
   getTelemetry: () => request('/iot/telemetry'),
+  getHardware: (deviceId) => request(`/iot/hardware?device_id=${encodeURIComponent(deviceId)}`),
+  saveHardwareProfile: (payload) =>
+    request('/iot/hardware', { method: 'POST', body: JSON.stringify(payload) }),
 
   // Camera Capture & CV + Sensor Fusion
   analyzeImage: (payload) =>

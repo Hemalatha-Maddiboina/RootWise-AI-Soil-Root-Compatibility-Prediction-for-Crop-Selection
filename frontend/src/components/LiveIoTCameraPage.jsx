@@ -10,6 +10,7 @@ import {
   Legend,
 } from 'recharts';
 import { api } from '../api';
+import HardwarePanel from './HardwarePanel';
 import { CROP_EMOJIS, SOIL_COLORS } from '../cropMeta';
 
 function clamp(val, min, max) {
@@ -39,6 +40,15 @@ export default function LiveIoTCameraPage({
   const [livePrediction, setLivePrediction] = useState(null);
   const [telemetryFeed, setTelemetryFeed] = useState([]);
   const [streamError, setStreamError] = useState('');
+  // Fresh, valid hardware input (null when offline); only this may be fused in hardware mode
+  const [hardwareInput, setHardwareInput] = useState(null);
+  const isHardware = simMode === 'hardware';
+
+  const handleHardware = (prediction) => {
+    setHardwareInput(prediction?.input_parameters || null);
+    setLivePrediction(prediction);
+    if (prediction) setSoilInput(prediction.input_parameters);
+  };
 
   // Camera & image analysis state
   const videoRef = useRef(null);
@@ -64,7 +74,9 @@ export default function LiveIoTCameraPage({
         setUploadedDatasets(dsData.uploaded_datasets || []);
         setPastAnalyses(imgHist.analyses || []);
         if ((telHist.telemetry || []).length > 0 && telemetryFeed.length === 0) {
-          const formatted = [...telHist.telemetry].reverse().slice(-15).map((t) => ({
+          const formatted = telHist.telemetry
+            .filter((t) => !t.source.startsWith('hardware'))
+            .reverse().slice(-15).map((t) => ({
             time: new Date(t.created_at).toLocaleTimeString(),
             Moisture: t.Soil_Moisture_pct,
             Temp: t.Soil_Temperature_C,
@@ -250,12 +262,16 @@ export default function LiveIoTCameraPage({
       setCameraError('Please capture a camera frame or upload a soil/root image first.');
       return;
     }
+    if (isHardware && !hardwareInput) {
+      setCameraError('No fresh hardware reading to fuse. Connect the device or switch mode.');
+      return;
+    }
     setAnalyzingImage(true);
     setCameraError('');
     try {
       const res = await api.analyzeImage({
         image_base64: imageDataUrl,
-        soil_data: liveReading,
+        soil_data: isHardware ? hardwareInput : liveReading,
         apply_camera_soil_type: applyCameraSoilType,
         apply_camera_moisture: applyCameraMoisture,
         save_to_history: true,
@@ -285,9 +301,9 @@ export default function LiveIoTCameraPage({
         {/* LIVE IOT SIMULATION PANEL */}
         <div className="card">
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
-            <h3 style={{ margin: 0 }}>Live IoT Sensor Simulation</h3>
+            <h3 style={{ margin: 0 }}>Live IoT Sensor Data</h3>
             <span className={`pill ${isStreaming ? '' : 'neutral'}`}>
-              {isStreaming ? 'STREAMING LIVE' : 'IDLE'}
+              {isHardware ? 'HARDWARE MODE' : isStreaming ? 'STREAMING LIVE' : 'IDLE'}
             </span>
           </div>
 
@@ -299,7 +315,7 @@ export default function LiveIoTCameraPage({
 
           <div className="input-grid-2" style={{ marginTop: 12 }}>
             <div>
-              <label className="fieldlabel">Simulation Source</label>
+              <label className="fieldlabel">Data Collection Mode</label>
               <select
                 className="control"
                 value={simMode}
@@ -309,7 +325,8 @@ export default function LiveIoTCameraPage({
                 }}
               >
                 <option value="synthetic">Live IoT Sensor Drift Simulation</option>
-                <option value="dataset">Replay Uploaded Cloud IoT Dataset</option>
+                <option value="dataset">CSV/JSON Upload &amp; Replay</option>
+                <option value="hardware">Physical IoT Hardware</option>
               </select>
             </div>
             <div>
@@ -322,8 +339,30 @@ export default function LiveIoTCameraPage({
             </div>
           </div>
 
-          {simMode === 'dataset' ? (
+          {isHardware ? (
+            <HardwarePanel deviceId={deviceId} soilTypes={soilTypes} onReading={handleHardware} />
+          ) : simMode === 'dataset' ? (
             <div style={{ marginTop: 10 }}>
+              <label className="fieldlabel">Upload CSV/JSON Soil Readings</label>
+              <input
+                className="control"
+                type="file"
+                accept=".csv,.json"
+                onChange={async (e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  const form = new FormData();
+                  form.append('file', file);
+                  try {
+                    await api.uploadDataset(form);
+                    const data = await api.listDatasets();
+                    setUploadedDatasets(data.uploaded_datasets || []);
+                    showToast(`Uploaded ${file.name}. Select it below.`);
+                  } catch (err) {
+                    setStreamError(err.message);
+                  }
+                }}
+              />
               <label className="fieldlabel">Select Uploaded IoT Dataset</label>
               <select
                 className="control"
@@ -374,6 +413,8 @@ export default function LiveIoTCameraPage({
             </div>
           )}
 
+          {!isHardware && (
+            <>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
             <button
               className="btn"
@@ -413,6 +454,8 @@ export default function LiveIoTCameraPage({
               <div>Rain: <b>{liveReading.Annual_Rainfall_mm}mm</b></div>
             </div>
           </div>
+            </>
+          )}
         </div>
 
         {/* DIRECT CAMERA CAPTURE & CV + SENSOR FUSION */}

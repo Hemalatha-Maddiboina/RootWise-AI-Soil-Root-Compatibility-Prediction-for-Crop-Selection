@@ -92,3 +92,16 @@ class SoilImageAnalysis(models.Model):
 
     class Meta:
         ordering = ["-id"]
+
+
+class HardwareDevice(models.Model):
+    """Latest state of a physical (or test) IoT node, plus its manual site values."""
+
+    device_id = models.CharField(max_length=80, unique=True)
+    source = models.CharField(max_length=50, blank=True)
+    last_seen = models.DateTimeField(null=True)
+    measured_at = models.DateTimeField(null=True)
+    readings = models.JSONField(default=dict)
+    errors = models.JSONField(default=list)
+    profile = models.JSONField(default=dict)
+    prediction = models.JSONField(null=True)

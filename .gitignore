@@ -25,3 +25,4 @@ frontend/dist/
 *.log
 .DS_Store
 Thumbs.db
+hardware/esp32_rootwise/secrets.h
