@@ -119,45 +119,128 @@ RootWise-AI/
 
 ---
 
-## 4. Installation & Execution Commands (Windows PowerShell)
+## 4. Installation & Execution (Windows PowerShell)
 
-### Option A: Run Django Backend + React Vite Dev Server (Recommended for Development)
+### Requirements
 
-**Terminal 1 – Django Backend (`http://127.0.0.1:8000`):**
+- Python 3.8–3.11 and `pip`
+- Node.js with `npm`
+- Git (to clone the repository)
+
+The trained model artifacts and base CSV dataset are included in the repository. Model retraining is optional; normal startup uses the existing artifacts.
+
+### First-time setup
+
+Clone the repository and move into its root directory:
+
 ```powershell
-cd C:\Users\Dell\.gemini\antigravity\scratch\RootWise-AI\backend
-.\.venv\Scripts\Activate.ps1
-# Run migrations (creates database/rootwise_django.db)
-python manage.py migrate
-# (Optional: re-run training & EDA plots)
-python train_model.py
-# Start Django development server
-python manage.py runserver 127.0.0.1:8000
+git clone https://github.com/Hemalatha-Maddiboina/RootWise-AI-Soil-Root-Compatibility-Prediction-for-Crop-Selection.git
+cd RootWise-AI-Soil-Root-Compatibility-Prediction-for-Crop-Selection
 ```
 
-**Terminal 2 – Frontend (React + Vite on `http://localhost:5173`):**
+Create a Python virtual environment, install backend dependencies, and initialize the local SQLite database:
+
 ```powershell
-cd C:\Users\Dell\.gemini\antigravity\scratch\RootWise-AI\frontend
+py -m venv backend\.venv
+backend\.venv\Scripts\python.exe -m pip install --upgrade pip
+backend\.venv\Scripts\python.exe -m pip install -r backend\requirements.txt
+backend\.venv\Scripts\python.exe backend\manage.py migrate
+```
+
+Install the JavaScript dependencies:
+
+```powershell
+cd frontend
 npm install
-npm run dev
+cd ..
 ```
-Open `http://localhost:5173` in your browser. Vite proxies `/api/*` requests to Django at `http://127.0.0.1:8000`.
 
-### Option B: Single-Server Demo (Django serving built `frontend/dist`)
+Django registers a SQLite `JSON_VALID` function for Python installations whose bundled SQLite library lacks JSON1 support. This is required by Django JSON fields in the hardware and telemetry tables.
+
+### Recommended: development servers
+
+Start the backend and frontend in **two PowerShell terminals**.
+
+**Terminal 1 — backend API (`http://127.0.0.1:8000`):**
 
 ```powershell
-cd C:\Users\Dell\.gemini\antigravity\scratch\RootWise-AI\frontend
+cd C:\path\to\RootWise-AI-Soil-Root-Compatibility-Prediction-for-Crop-Selection
+backend\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
+```
+
+**Terminal 2 — Vite frontend (`http://127.0.0.1:5173`):**
+
+```powershell
+cd C:\path\to\RootWise-AI-Soil-Root-Compatibility-Prediction-for-Crop-Selection\frontend
+npm run dev -- --host 127.0.0.1
+```
+
+Open `http://127.0.0.1:5173`. Vite forwards `/api/*` requests to Django. Keep both terminals open while using the app; press `Ctrl+C` in each terminal to stop its server.
+
+#### Start both services from one PowerShell terminal
+
+After first-time setup, run the following commands line by line from the repository root. The backend opens in a separate window, while the frontend runs in the current terminal:
+
+```powershell
+cd C:\path\to\RootWise-AI-Soil-Root-Compatibility-Prediction-for-Crop-Selection
+Start-Process -FilePath "$PWD\backend\.venv\Scripts\python.exe" -ArgumentList "manage.py runserver 127.0.0.1:8000" -WorkingDirectory "$PWD\backend"
+Set-Location frontend
+npm run dev -- --host 127.0.0.1
+```
+
+### Single-server demo
+
+To serve the production-built React app and API through Django:
+
+```powershell
+cd C:\path\to\RootWise-AI-Soil-Root-Compatibility-Prediction-for-Crop-Selection\frontend
 npm run build
 cd ..\backend
-.\.venv\Scripts\python.exe manage.py migrate
-.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
+..\.venv\Scripts\python.exe manage.py migrate
+..\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
 ```
-Then open `http://127.0.0.1:8000` in your browser.
+
+Open `http://127.0.0.1:8000`.
+
+### Optional: retrain models and regenerate reports
+
+Run this only when you want to rebuild models from the dataset. Training may take several minutes and replaces the existing model artifacts:
+
+```powershell
+cd C:\path\to\RootWise-AI-Soil-Root-Compatibility-Prediction-for-Crop-Selection\backend
+..\.venv\Scripts\python.exe train_model.py
+```
+
+### Hardware mode and prediction behavior
+
+In the Farmer Portal, select **Physical IoT Hardware**, enter the device ID, and save the manual/laboratory site values (soil type, bulk density, organic matter, and annual rainfall). A crop prediction requires both these site values and a valid sensor reading containing moisture, temperature, EC, pH, nitrogen, phosphorus, and potassium.
+
+When site values are saved after a reading has arrived, the backend immediately recalculates the Top-5 prediction using the most recently stored sensor values. This updates the device state without creating an extra telemetry-history row. If site values are saved before the first sensor reading, the prediction is generated when the next valid reading arrives.
+
+For ESP32 authentication, configure the device ID and a private key in the backend process before starting Django:
+
+```powershell
+$env:ROOTWISE_IOT_DEVICES = "ESP32-FIELD-01:replace-with-a-long-random-key"
+backend\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
+```
+
+Use the same device ID and key in the firmware. Do not expose the key in public repositories or use the development server on an untrusted public network. See [hardware/README.md](./hardware/README.md) for wiring, firmware, ThingSpeak setup, and simulated hardware testing.
+
+### Troubleshooting
+
+- **Frontend cannot reach the API:** confirm Django is running on port `8000` and Vite on `5173`, then reload the page.
+- **Hardware status says disconnected:** check the device ID, authentication key, network connection, and latest sensor timestamp. A saved site profile alone cannot provide live sensor readings.
+- **No Top-5 recommendation:** verify that all four site values are saved and all seven sensor values are valid. In hardware mode, a prediction is emitted only after both sets of values are available.
+- **SQLite reports `JSON_VALID` errors:** install dependencies in the documented virtual environment and restart Django so the SQLite compatibility function is registered.
+- **Camera access fails:** grant browser camera permission or upload a photo. Camera access generally requires localhost or HTTPS.
+- **Frontend dependency/build issue:** from `frontend`, run `npm install`; use `npm run build` to check the production bundle.
+- **Check backend health:** open `http://127.0.0.1:8000/api/health`.
 
 ---
 
 ## 5. REST API Endpoints
 
+- `GET /api/iot/hardware?device_id=<id>`, `POST /api/iot/hardware` – Read hardware state or save manual site values; saving values recomputes a prediction when a sensor reading is already stored.
 - `GET /api/health` – Backend health, active model name, dataset size, and prediction count.
 - `GET /api/dataset-info` – Dataset schema, missing/duplicate checks, IQR outliers, crop & soil distributions, and per-crop envelopes.
 - `GET /api/model-performance` – Metrics for all 5 classifiers, confusion matrices, per-class reports, feature importances, and auxiliary regressor metrics.

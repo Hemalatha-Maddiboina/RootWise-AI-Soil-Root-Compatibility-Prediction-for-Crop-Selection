@@ -118,7 +118,7 @@ def ingest_hardware(request, body):
                          "predicted": not missing, "missing_manual_inputs": missing})
 
 
-def store_reading(device_id, source, readings, measured_at, seen_at):
+def store_reading(device_id, source, readings, measured_at, seen_at, log_telemetry=True):
     """Validate, predict and store one reading from any hardware route."""
     errors = [e for e in (_check_range(f, readings.get(f)) for f in SENSOR_FIELDS) if e]
     device, _ = HardwareDevice.objects.get_or_create(device_id=device_id)
@@ -134,16 +134,17 @@ def store_reading(device_id, source, readings, measured_at, seen_at):
         result = predict_crops({**device.profile, **device.readings}, top_k=5)
         device.prediction = result
         inp, top = result["input_parameters"], result["top_recommendations"][0]
-        IoTTelemetryRecord.objects.create(
-            device_id=device_id, source=source, soil_type=inp["Soil_Type"],
-            soil_ph=inp["Soil_pH"], nitrogen_mg_kg=inp["Nitrogen_mg_kg"],
-            phosphorus_mg_kg=inp["Phosphorus_mg_kg"], potassium_mg_kg=inp["Potassium_mg_kg"],
-            soil_moisture_pct=inp["Soil_Moisture_pct"], soil_temperature_c=inp["Soil_Temperature_C"],
-            ec_ds_m=inp["Electrical_Conductivity_dS_m"], bulk_density_g_cm3=inp["Bulk_Density_g_cm3"],
-            organic_matter_pct=inp["Organic_Matter_pct"], annual_rainfall_mm=inp["Annual_Rainfall_mm"],
-            top_crop=top["crop"], top_probability_pct=top["suitability_probability_pct"],
-            top_compatibility_score=top["predicted_compatibility_score"],
-        )
+        if log_telemetry:
+            IoTTelemetryRecord.objects.create(
+                device_id=device_id, source=source, soil_type=inp["Soil_Type"],
+                soil_ph=inp["Soil_pH"], nitrogen_mg_kg=inp["Nitrogen_mg_kg"],
+                phosphorus_mg_kg=inp["Phosphorus_mg_kg"], potassium_mg_kg=inp["Potassium_mg_kg"],
+                soil_moisture_pct=inp["Soil_Moisture_pct"], soil_temperature_c=inp["Soil_Temperature_C"],
+                ec_ds_m=inp["Electrical_Conductivity_dS_m"], bulk_density_g_cm3=inp["Bulk_Density_g_cm3"],
+                organic_matter_pct=inp["Organic_Matter_pct"], annual_rainfall_mm=inp["Annual_Rainfall_mm"],
+                top_crop=top["crop"], top_probability_pct=top["suitability_probability_pct"],
+                top_compatibility_score=top["predicted_compatibility_score"],
+            )
     device.save()
     return errors, missing
 
@@ -169,8 +170,23 @@ def hardware_state(request):
                 profile[field] = value
         except (KeyError, TypeError, ValueError) as exc:
             return JsonResponse({"error": f"Invalid site values: {exc}"}, status=400)
-        HardwareDevice.objects.update_or_create(device_id=device_id, defaults={"profile": profile})
-        return JsonResponse({"profile": profile})
+        device, _ = HardwareDevice.objects.update_or_create(
+            device_id=device_id,
+            defaults={"profile": profile},
+        )
+        prediction = None
+        if device.readings:
+            store_reading(
+                device_id,
+                device.source or "hardware",
+                device.readings,
+                device.measured_at,
+                timezone.now(),
+                log_telemetry=False,
+            )
+            device.refresh_from_db()
+            prediction = device.prediction
+        return JsonResponse({"profile": profile, "prediction": prediction})
 
     device_id = request.GET.get("device_id", "")
     cloud_error = sync_thingspeak(device_id)

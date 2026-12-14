@@ -2,6 +2,9 @@
 Django settings for RootWise AI backend.
 """
 from pathlib import Path
+import json
+
+from django.db.backends.signals import connection_created
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATABASE_DIR = BASE_DIR / "database"
@@ -80,3 +83,29 @@ USE_TZ = True
 
 STATIC_URL = "static/"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+SILENCED_SYSTEM_CHECKS = ["fields.E180"]
+
+
+def register_sqlite_json_support(sender, connection, **kwargs):
+    """Provide JSON_VALID for SQLite builds without JSON1 support."""
+    if connection.vendor != "sqlite":
+        return
+
+    def json_valid(value):
+        if value is None:
+            return 0
+        if isinstance(value, bytes):
+            value = value.decode("utf-8", errors="replace")
+        try:
+            json.loads(value)
+            return 1
+        except (TypeError, ValueError, json.JSONDecodeError):
+            return 0
+
+    connection.connection.create_function("JSON_VALID", 1, json_valid)
+
+
+connection_created.connect(
+    register_sqlite_json_support,
+    dispatch_uid="rootwise_sqlite_json_support",
+)

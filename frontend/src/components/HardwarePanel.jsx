@@ -46,11 +46,13 @@ export default function HardwarePanel({ deviceId, soilTypes, onReading }) {
         if (stopped) return;
         setState(data);
         if (first) setForm(data.profile || {});
-        const fresh = data.status === 'connected' && data.prediction;
-        const key = fresh ? data.last_seen : '';
+        const prediction = data.prediction;
+        const key = prediction
+          ? `${data.last_seen || ''}:${prediction.model_used || ''}:${JSON.stringify(prediction.input_parameters || {})}`
+          : '';
         if (key !== lastSeen) {
           lastSeen = key;
-          onReadingRef.current(fresh ? data.prediction : null);
+          onReadingRef.current(prediction);
         }
       } catch {
         if (stopped) return;

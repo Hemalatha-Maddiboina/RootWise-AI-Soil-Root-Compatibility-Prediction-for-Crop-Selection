@@ -73,9 +73,39 @@ export default function LiveIoTCameraPage({
         ]);
         setUploadedDatasets(dsData.uploaded_datasets || []);
         setPastAnalyses(imgHist.analyses || []);
-        if ((telHist.telemetry || []).length > 0 && telemetryFeed.length === 0) {
-          const formatted = telHist.telemetry
-            .filter((t) => !t.source.startsWith('hardware'))
+        const nonHardwareTelemetry = (telHist.telemetry || []).filter(
+          (t) => !String(t.source).startsWith('hardware')
+        );
+        if (nonHardwareTelemetry.length > 0 && telemetryFeed.length === 0) {
+          const latest = nonHardwareTelemetry[0];
+          const latestReading = {
+            Soil_Type: latest.Soil_Type,
+            Soil_pH: latest.Soil_pH,
+            Nitrogen_mg_kg: latest.Nitrogen_mg_kg,
+            Phosphorus_mg_kg: latest.Phosphorus_mg_kg,
+            Potassium_mg_kg: latest.Potassium_mg_kg,
+            Soil_Moisture_pct: latest.Soil_Moisture_pct,
+            Soil_Temperature_C: latest.Soil_Temperature_C,
+            Electrical_Conductivity_dS_m: latest.Electrical_Conductivity_dS_m,
+            Bulk_Density_g_cm3: latest.Bulk_Density_g_cm3,
+            Organic_Matter_pct: latest.Organic_Matter_pct,
+            Annual_Rainfall_mm: latest.Annual_Rainfall_mm,
+          };
+          setLiveReading(latestReading);
+          setSoilInput(latestReading);
+
+          api
+            .ingestIoT({
+              ...latestReading,
+              device_id: latest.device_id,
+              source: latest.source,
+              save_to_history: false,
+              log_telemetry: false,
+            })
+            .then((prediction) => setLivePrediction(prediction))
+            .catch((err) => setStreamError(err.message));
+
+          const formatted = nonHardwareTelemetry
             .reverse().slice(-15).map((t) => ({
             time: new Date(t.created_at).toLocaleTimeString(),
             Moisture: t.Soil_Moisture_pct,
@@ -418,7 +448,12 @@ export default function LiveIoTCameraPage({
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 14 }}>
             <button
               className="btn"
-              onClick={() => setIsStreaming((s) => !s)}
+              onClick={() => {
+                if (!isStreaming) {
+                  sendTelemetryTick(null, false);
+                }
+                setIsStreaming((s) => !s);
+              }}
               disabled={simMode === 'dataset' && replayRows.length === 0}
             >
               {isStreaming ? 'Pause Live Stream' : 'Start Live Simulation'}

@@ -41,6 +41,19 @@ class HardwareTests(TestCase):
         with patch("crop_api.iot_hardware.STALE_AFTER_S", -1):
             self.assertEqual(self.state()["status"], "disconnected")
 
+    def test_saving_site_values_predicts_from_existing_reading(self):
+        response = self.send(GOOD)
+        self.assertFalse(response.json()["predicted"])
+        self.assertEqual(IoTTelemetryRecord.objects.count(), 0)
+
+        response = self.post("/api/iot/hardware", SITE)
+
+        self.assertEqual(response.status_code, 200)
+        prediction = response.json()["prediction"]
+        self.assertEqual(len(prediction["top_recommendations"]), 5)
+        self.assertEqual(len(self.state()["prediction"]["top_recommendations"]), 5)
+        self.assertEqual(IoTTelemetryRecord.objects.count(), 0)
+
     @patch.dict(os.environ, {"ROOTWISE_THINGSPEAK": "N1:123:READKEY"})
     def test_thingspeak(self):
         self.post("/api/iot/hardware", SITE)
